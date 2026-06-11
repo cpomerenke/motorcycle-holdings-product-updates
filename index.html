@@ -1,0 +1,3882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>employment hero — what's new · releases from 13 May 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+  <!-- Initialise theme before first paint to avoid FOUC -->
+  <script>
+    (function(){
+      var t = localStorage.getItem('eh-theme');
+      if (t === 'dark') document.documentElement.setAttribute('data-theme','dark');
+      else document.documentElement.removeAttribute('data-theme');
+    })();
+  </script>
+
+  <style>
+    /* ─── TOKENS — Employment Hero Brand ─── */
+    :root {
+      /* Brand primaries */
+      --ink:       #121214;   /* Off Black */
+      --deep:      #2D0649;   /* Dark Violet */
+      --dark:      #460078;   /* Deep Violet */
+      --purple:    #7622D7;   /* Violet — primary CTA / interactive */
+      --violet:    #A569FF;   /* Light Violet — key brand accent */
+      --lavender:  #BB8EFF;   /* 75% tint */
+      --mist:      #D2B4FF;   /* 50% tint */
+      --fog:       #E9D9FF;   /* 25% tint */
+      --white:     #FDFBFF;   /* Off White */
+
+      /* Accents */
+      --lime:      #BAFC58;   /* Neon Green */
+      --amber:     #FFA000;   /* Orange */
+      --cyan:      #40D1FF;   /* Sky */
+
+      /* Surface */
+      --bg:        #F3EEF9;
+      --card:      #FDFBFF;
+      --border:    #DDD5F0;
+      --muted:     #52506A;
+      --subtle:    #8882A6;
+      --hover-bg:  #EDE7F6;
+      --chip-bg:   #E4D8F8;
+
+      --font-h: 'Lexend', -apple-system, sans-serif;
+      --font-b: 'DM Sans', -apple-system, sans-serif;
+      --r:  10px;
+      --rs: 6px;
+
+      --sidebar-w: 220px;
+    }
+
+    /* ─── DARK MODE ─── */
+    [data-theme="dark"] {
+      --ink:       #FDFBFF;
+      --deep:      #E9D9FF;
+      --dark:      #D2B4FF;
+      --purple:    #A569FF;
+      --violet:    #BB8EFF;
+      --lavender:  #D2B4FF;
+      --mist:      rgba(165,105,255,0.35);
+      --fog:       rgba(165,105,255,0.18);
+      --white:     #1C1430;
+
+      --bg:        #121214;
+      --card:      #1C1430;
+      --border:    #3A2A5C;
+      --muted:     #C4BEDC;
+      --subtle:    #7A7295;
+      --hover-bg:  #2A1F44;
+      --chip-bg:   #2A1F44;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      font-family: var(--font-b);
+      background: var(--bg);
+      color: var(--ink);
+      height: 100vh;
+      padding: 0;
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* ─── HUB FRAME ─── */
+    .hub-frame {
+      background: var(--card);
+      border-radius: 0;
+      border: none;
+      overflow: hidden;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ─── LAYOUT: sidebar + main ─── */
+    .layout {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+    }
+
+    /* ─── NAV — sits above the hub frame as a top bar ─── */
+    nav {
+      background: var(--white);
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.25rem;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 300;
+      flex-shrink: 0;
+    }
+    .nav-logo { display: flex; align-items: center; text-decoration: none; }
+    .nav-eh-logo {
+      height: 126px;
+      width: auto;
+      display: block;
+      color: #121214;
+      transition: opacity .15s;
+    }
+    .nav-logo:hover .nav-eh-logo { opacity: .75; }
+    [data-theme="dark"] .nav-eh-logo { color: #FDFBFF; }
+    .nav-right { display: flex; align-items: center; gap: 1rem; }
+    .nav-link { font-size: .78rem; font-weight: 500; color: var(--muted); text-decoration: none; transition: color .15s; }
+    .nav-link:hover { color: var(--purple); }
+    .nav-cta {
+      background: var(--purple);
+      color: #fff;
+      font-family: var(--font-h);
+      font-weight: 600;
+      font-size: .74rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: opacity .15s;
+    }
+    .nav-cta:hover { opacity: .85; }
+
+    /* ─── SIDEBAR ─── */
+    .sidebar {
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      background: var(--bg);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      height: 100%;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
+      display: flex;
+      flex-direction: column;
+    }
+    .sidebar-inner { padding: 14px 0 2rem; flex: 1; }
+
+    .sidebar-section {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--subtle);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 0 14px 8px;
+      margin-top: 12px;
+    }
+    .sidebar-section:first-child { margin-top: 0; }
+
+    .sidebar-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 8px 14px;
+    }
+
+    .snav-link {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      padding: 5px 14px;
+      font-family: var(--font-h);
+      font-size: .8rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      border-radius: 4px;
+      margin: 0 6px;
+      transition: background .15s, color .15s;
+      text-decoration: none;
+      user-select: none;
+    }
+    .snav-link:hover { background: var(--hover-bg); color: var(--ink); }
+    .snav-link.active { background: var(--fog); color: var(--purple); font-weight: 600; }
+
+    .snav-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .snav-count {
+      margin-left: auto;
+      font-size: .65rem;
+      font-weight: 600;
+      color: var(--subtle);
+      background: var(--chip-bg);
+      border-radius: 999px;
+      padding: 1px 7px;
+    }
+    .snav-link.active .snav-count {
+      background: rgba(118,34,215,.14);
+      color: var(--purple);
+    }
+
+
+    /* hamburger */
+    .sidebar-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px;
+      color: var(--muted);
+      margin-right: .5rem;
+    }
+    .sidebar-toggle svg { display: block; }
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(18,18,20,.45);
+      z-index: 199;
+    }
+
+    /* ─── MAIN CONTENT ─── */
+    .main-content {
+      flex: 1;
+      overflow-y: auto;
+      min-width: 0;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      background: linear-gradient(135deg, #2D0649 0%, #7622D7 60%, #A569FF 100%);
+      padding: 28px 28px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -50px; right: -40px;
+      width: 200px; height: 200px; border-radius: 50%;
+      background: rgba(255,255,255,0.07);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute; bottom: 20px; left: 5%;
+      width: 160px; height: 160px; border-radius: 50%;
+      background: rgba(255,255,255,0.04);
+      pointer-events: none;
+    }
+    .hero-inner { position: relative; z-index: 1; }
+    .hero-top { display: block; }
+    .hero-text { padding-bottom: 0; }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+    /* Remove the pulsing dot from hero-badge in this design */
+    .hero-badge::before { display: none; }
+
+    .hero h1 {
+      font-family: var(--font-h);
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.2;
+      letter-spacing: -.02em;
+      margin-bottom: 8px;
+    }
+    .hero h1 em { font-style: normal; color: rgba(255,255,255,0.85); }
+    .hero-sub { font-size: .84rem; color: rgba(255,255,255,0.78); line-height: 1.55; margin-bottom: 16px; max-width: 480px; }
+
+    .hero-stats { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 0; }
+    .hero-stat strong {
+      display: block;
+      font-family: var(--font-h);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -.02em;
+      line-height: 1;
+    }
+    .hero-stat span { font-size: .65rem; color: rgba(255,255,255,0.65); text-transform: uppercase; letter-spacing: .06em; font-weight: 500; margin-top: 2px; display: block; }
+    .hero-stat-divider { width: 1px; height: 2rem; background: rgba(255,255,255,.2); }
+
+    /* Hide hero-cards layout (not in Notion reference) */
+    .hero-cards { display: none; }
+
+    /* ─── NEW THIS WEEK ─── */
+    .ntw-wrap {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 24px 14px;
+    }
+    .ntw-inner { }
+    .ntw-label {
+      display: flex; align-items: center; gap: 8px;
+      font-family: var(--font-h);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--subtle);
+      margin-bottom: 10px;
+    }
+    .ntw-label::before {
+      content: '';
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--purple);
+      flex-shrink: 0;
+    }
+    .ntw-daterange {
+      font-family: var(--font-b);
+      font-size: .68rem;
+      font-weight: 500;
+      color: var(--subtle);
+      text-transform: none;
+      letter-spacing: 0;
+    }
+    .ntw-chips { display: flex; flex-wrap: wrap; gap: .45rem; }
+    .ntw-chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: .78rem;
+      font-weight: 500;
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    .ntw-chip:hover { border-color: var(--purple); box-shadow: 0 2px 8px rgba(118,34,215,.14); }
+    .ntw-chip .dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+
+    /* ─── GALLERY ─── */
+    .gallery-wrap { padding: 0 24px 32px; }
+
+    /* Tab bar */
+    .tabs-row {
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-top: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .tabs-row::-webkit-scrollbar { display: none; }
+
+    .tab {
+      flex-shrink: 0;
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 7px 14px;
+      border-radius: 0;
+      border: none;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      font-family: var(--font-h);
+      font-size: .8rem;
+      font-weight: 500;
+      color: var(--subtle);
+      cursor: pointer;
+      transition: all .15s;
+      white-space: nowrap;
+      margin-bottom: -1px;
+    }
+    .tab:hover { color: var(--purple); }
+    .tab.active { color: var(--purple); border-bottom-color: var(--purple); font-weight: 600; }
+    .tab .tc {
+      font-size: .65rem;
+      padding: 1px 5px;
+      border-radius: 999px;
+      background: var(--hover-bg);
+      color: var(--muted);
+    }
+    .tab.active .tc { background: rgba(118,34,215,.14); color: var(--purple); }
+
+    /* Sub-tab row */
+    .subtabs-row {
+      display: none;
+      flex-wrap: wrap;
+      gap: .35rem;
+      margin-bottom: 14px;
+    }
+    .subtabs-row.show { display: flex; }
+    .subtab {
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      font-size: .75rem;
+      font-weight: 600;
+      font-family: var(--font-h);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .subtab:hover { border-color: var(--violet); color: var(--purple); }
+    .subtab.active { background: var(--fog); border-color: var(--violet); color: var(--purple); }
+
+    /* Grid header */
+    .grid-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .grid-header h2 {
+      font-family: var(--font-h);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      color: var(--ink);
+    }
+    .grid-count { font-size: .78rem; color: var(--subtle); }
+
+    /* Release card grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 12px;
+    }
+    .month-group {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      margin-top: 16px;
+      margin-bottom: 2px;
+    }
+    .month-group:first-child { margin-top: 0; }
+    .month-group h3 {
+      font-family: var(--font-h);
+      font-size: .72rem;
+      font-weight: 700;
+      color: var(--subtle);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      white-space: nowrap;
+    }
+    .month-group-line { flex: 1; height: 1px; background: var(--border); }
+    .month-group-count {
+      font-size: .68rem;
+      font-weight: 600;
+      color: var(--subtle);
+      background: var(--hover-bg);
+      border-radius: 999px;
+      padding: 2px 8px;
+    }
+
+    /* Release card */
+    .rcard {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      overflow: hidden;
+      cursor: pointer;
+      transition: box-shadow .15s, border-color .15s;
+      display: flex;
+      flex-direction: column;
+    }
+    .rcard:hover { box-shadow: 0 3px 12px rgba(118,34,215,.14); border-color: var(--purple); }
+    .rcard.hidden { display: none; }
+
+    .rcard-bar { height: 3px; }
+    .rcard-body { padding: 10px 12px 12px; flex: 1; display: flex; flex-direction: column; }
+
+    .rcard-tag {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: .65rem; font-weight: 700;
+      letter-spacing: .04em; text-transform: uppercase;
+      border-radius: 999px; padding: 2px 8px;
+      margin-bottom: .55rem;
+      font-family: var(--font-h);
+    }
+
+    .rcard-body h4 {
+      font-family: var(--font-h);
+      font-size: .87rem;
+      font-weight: 600;
+      line-height: 1.35;
+      letter-spacing: -.01em;
+      color: var(--ink);
+      margin-bottom: .35rem;
+    }
+    .rcard-body p {
+      font-size: .78rem;
+      color: var(--muted);
+      line-height: 1.55;
+      flex: 1;
+    }
+    .rcard-chips {
+      display: flex; flex-wrap: wrap; gap: .3rem;
+      margin-top: .7rem;
+      padding-top: .7rem;
+      border-top: 1px solid var(--border);
+    }
+    .chip {
+      display: inline-flex; align-items: center; gap: 3px;
+      font-size: .64rem; font-weight: 600;
+      border-radius: 999px; padding: 2px 7px;
+    }
+    .chip-date { background: var(--chip-bg); color: var(--muted); font-family: var(--font-h); }
+    .chip-plan { background: var(--fog); color: var(--purple); border: 1px solid var(--mist); }
+    .chip-region { background: rgba(64,209,255,.12); color: #006B9E; border: 1px solid rgba(64,209,255,.3); }
+    .chip-user { background: rgba(186,252,88,.12); color: #3A6B00; border: 1px solid rgba(186,252,88,.3); }
+
+    /* Colour system — bars */
+    .bar-security   { background: var(--amber); }
+    .bar-hr         { background: var(--cyan); }
+    .bar-payroll    { background: #ef4444; }
+    .bar-recruitment{ background: var(--violet); }
+    .bar-automation { background: var(--purple); }
+    .bar-time       { background: var(--amber); }
+    .bar-benefits   { background: var(--cyan); }
+    .bar-learning   { background: #ec4899; }
+    .bar-onboarding { background: var(--lime); }
+    .bar-heroai     { background: var(--purple); }
+    .bar-performance{ background: var(--violet); }
+
+    /* tags */
+    .tag-security    { background: rgba(255,160,0,.13); color: #7A4500; }
+    .tag-hr          { background: rgba(64,209,255,.12); color: #006B9E; }
+    .tag-payroll     { background: rgba(239,68,68,.12); color: #991b1b; }
+    .tag-recruitment { background: var(--fog); color: var(--dark); }
+    .tag-automation  { background: var(--fog); color: var(--dark); }
+    .tag-time        { background: rgba(255,160,0,.13); color: #7A4500; }
+    .tag-benefits    { background: rgba(64,209,255,.12); color: #006B9E; }
+    .tag-learning    { background: rgba(236,72,153,.12); color: #9d174d; }
+    .tag-onboarding  { background: rgba(186,252,88,.12); color: #3A6B00; }
+    .tag-heroai      { background: var(--fog); color: var(--purple); }
+    .tag-performance { background: var(--fog); color: var(--dark); }
+
+    /* Hero card accent colours (kept for JS compatibility) */
+    .acc-purple { background: linear-gradient(90deg, var(--purple), var(--violet)); }
+    .acc-lime   { background: linear-gradient(90deg, #16a34a, #4ade80); }
+    .acc-cyan   { background: linear-gradient(90deg, var(--cyan), #0369a1); }
+    .acc-amber  { background: linear-gradient(90deg, var(--amber), #ffcc00); }
+
+    /* ─── MODAL ─── */
+    .modal-bg {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(18,18,20,.5);
+      backdrop-filter: blur(3px);
+      z-index: 500;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: var(--card);
+      border-radius: var(--r);
+      max-width: 620px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 60px rgba(18,18,20,.25);
+      border: 1px solid var(--border);
+      animation: slideUp .2s ease;
+    }
+    @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+    .modal-head {
+      position: sticky; top: 0;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 1.2rem 1.4rem .9rem;
+      z-index: 1;
+    }
+    .modal-head-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: .6rem; }
+    .modal-head h2 {
+      font-family: var(--font-h);
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.35;
+      letter-spacing: -.01em;
+      color: var(--ink);
+    }
+    .modal-close {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      font-size: .85rem;
+      color: var(--muted);
+      flex-shrink: 0;
+      transition: background .15s, color .15s;
+    }
+    .modal-close:hover { background: #fee2e2; color: #991b1b; }
+    .modal-head-chips { display: flex; flex-wrap: wrap; gap: .3rem; }
+    .modal-body { padding: 1.4rem; }
+
+    .modal-section { margin-bottom: 1.1rem; }
+    .modal-section:last-child { margin-bottom: 0; }
+    .modal-section h4 {
+      font-family: var(--font-h);
+      font-size: .65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--subtle);
+      margin-bottom: .5rem;
+    }
+    .modal-section p { font-size: .84rem; line-height: 1.6; color: var(--ink); }
+    .modal-section ul { list-style: none; display: flex; flex-direction: column; gap: .35rem; }
+    .modal-section ul li { font-size: .84rem; line-height: 1.5; display: flex; gap: 7px; align-items: flex-start; }
+    .modal-section ul li::before { content: '→'; color: var(--purple); font-weight: 700; flex-shrink: 0; }
+    .modal-divider { height: 1px; background: var(--border); margin: 1.1rem 0; }
+
+    .loom-embed { border-radius: var(--rs); overflow: hidden; aspect-ratio: 16/9; border: 1px solid var(--border); background: #f0ece8; }
+    .loom-embed iframe { width: 100%; height: 100%; border: none; display: block; }
+    .loom-caption { font-size: .7rem; color: var(--muted); margin-top: .35rem; }
+
+    .screenshot-wrap { border-radius: var(--rs); border: 1px solid var(--border); overflow: hidden; }
+    .screenshot-wrap img { width: 100%; height: auto; display: block; }
+    .screenshot-caption { font-size: .7rem; color: var(--muted); padding: .3rem .5rem; background: var(--bg); border-top: 1px solid var(--border); }
+
+    /* ─── PRODUCT AREA HEADER (sub-page mode) ─── */
+    .area-header {
+      display: none;
+      padding: 24px 28px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .area-header.show { display: block; }
+    .area-header-inner { position: relative; z-index: 1; }
+    .area-header-back {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-family: var(--font-h); font-size: .72rem; font-weight: 600;
+      color: rgba(255,255,255,.7);
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 999px;
+      padding: 4px 12px 4px 9px;
+      cursor: pointer; transition: all .15s; margin-bottom: 1.5rem; text-decoration: none;
+    }
+    .area-header-back:hover { color: #fff; background: rgba(255,255,255,.2); }
+    .area-header-main { display: grid; grid-template-columns: auto 1fr; gap: 1.25rem; align-items: start; padding-bottom: 2rem; }
+    .area-header-icon-wrap {
+      width: 64px; height: 64px;
+      background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.22);
+      border-radius: 16px; display: flex; align-items: center; justify-content: center;
+      font-size: 2rem; flex-shrink: 0;
+    }
+    .area-header-meta h1 { font-family: var(--font-h); font-size: clamp(1.4rem, 2.5vw, 2rem); font-weight: 800; color: #fff; letter-spacing: -.03em; line-height: 1.1; margin-bottom: .45rem; }
+    .area-header-meta p { font-size: .86rem; color: rgba(255,255,255,.65); line-height: 1.6; max-width: 500px; margin-bottom: 1.2rem; }
+    .area-header-stats { display: flex; align-items: center; gap: 1.5rem; }
+    .area-header-stat strong { display: block; font-family: var(--font-h); font-size: 1.5rem; font-weight: 800; color: #fff; letter-spacing: -.025em; line-height: 1; }
+    .area-header-stat span { font-size: .62rem; color: rgba(255,255,255,.5); text-transform: uppercase; letter-spacing: .07em; font-weight: 500; }
+    .area-header-stat-div { width: 1px; height: 2rem; background: rgba(255,255,255,.15); }
+
+    /* Sub-page gallery tweaks */
+    body.subpage-mode .tabs-row { display: none; }
+    body.subpage-mode .gallery-wrap { padding-top: 14px; }
+    body.subpage-mode .lp-results-clear { display: none; }
+
+    /* ─── AREA SUBTAB ROW ─── */
+    .lp-subtabs-wrap {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px 14px;
+    }
+    .lp-subtabs-wrap .subtabs-row {
+      margin-bottom: 0;
+    }
+
+    /* ─── EXPLORE SECTION ─── */
+    .explore-wrap {
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      padding: 24px;
+    }
+    .explore-inner { }
+    .explore-label {
+      font-family: var(--font-h);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--subtle);
+      margin-bottom: 14px;
+    }
+    .area-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 900px) { .area-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 540px) { .area-grid { grid-template-columns: 1fr 1fr; } }
+
+    .area-tile {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: border-color .15s, box-shadow .15s;
+      background: var(--white);
+      display: flex;
+      flex-direction: column;
+      gap: .4rem;
+    }
+    .area-tile:hover { border-color: var(--purple); box-shadow: 0 2px 8px rgba(118,34,215,.12); }
+    .area-icon { font-size: 18px; line-height: 1; margin-bottom: 3px; }
+    .area-title { font-family: var(--font-h); font-size: .82rem; font-weight: 600; color: var(--ink); }
+    .area-tags { font-size: .7rem; color: var(--subtle); line-height: 1.45; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 18px 24px;
+      text-align: center;
+    }
+    .footer-inner { }
+    .footer-logo { font-family: var(--font-h); font-weight: 700; font-size: .9rem; color: var(--ink); margin-bottom: .35rem; }
+    footer p { font-size: .75rem; color: var(--subtle); }
+    footer a { color: var(--purple); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      body { padding: 0; }
+      .sidebar {
+        position: fixed; left: 0; top: 0; bottom: 0;
+        z-index: 400;
+        transform: translateX(-100%);
+        transition: transform .25s ease;
+        width: 240px;
+        box-shadow: 4px 0 24px rgba(18,18,20,.15);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-overlay.open { display: block; }
+      .sidebar-toggle { display: flex; align-items: center; justify-content: center; }
+    }
+    @media (max-width: 600px) {
+      .hero { padding: 20px 16px 16px; }
+      .gallery-wrap, .ntw-wrap, .explore-wrap { padding-left: 16px; padding-right: 16px; }
+      .area-grid { grid-template-columns: 1fr 1fr; }
+      .cards-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ─── LANDING PAGE — UNIQUE HERO ─── */
+    .lp-hero {
+      background: linear-gradient(135deg, #2D0649 0%, #7622D7 55%, #A569FF 100%);
+      padding: 40px 32px 36px;
+      position: relative;
+      overflow: hidden;
+    }
+    .lp-hero::before {
+      content: '';
+      position: absolute; top: -60px; right: -60px;
+      width: 280px; height: 280px; border-radius: 50%;
+      background: rgba(255,255,255,0.06);
+      pointer-events: none;
+    }
+    .lp-hero::after {
+      content: '';
+      position: absolute; bottom: -40px; left: 10%;
+      width: 200px; height: 200px; border-radius: 50%;
+      background: rgba(255,255,255,0.04);
+      pointer-events: none;
+    }
+    .lp-hero-inner { position: relative; z-index: 1; max-width: 680px; }
+
+    .lp-h1 {
+      font-family: var(--font-h);
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.15;
+      letter-spacing: -.03em;
+      margin-bottom: 10px;
+    }
+    .lp-h1 span { color: rgba(255,255,255,0.75); font-weight: 700; }
+
+    .lp-sub {
+      font-size: .88rem;
+      color: rgba(255,255,255,0.68);
+      line-height: 1.6;
+      margin-bottom: 24px;
+      max-width: 520px;
+    }
+
+    /* Stats row */
+    .lp-stats {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .lp-stat-card {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 8px;
+      padding: 10px 16px;
+      min-width: 90px;
+      text-align: center;
+    }
+    .lp-stat-card strong {
+      display: block;
+      font-family: var(--font-h);
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -.025em;
+      line-height: 1;
+    }
+    .lp-stat-card span {
+      display: block;
+      font-size: 9px;
+      color: rgba(255,255,255,0.55);
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      font-weight: 500;
+      margin-top: 3px;
+    }
+    .lp-stat-areas strong { color: var(--lime); }
+
+    /* ─── LANDING SEARCH RESULTS ─── */
+    .lp-results-wrap {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 24px 24px;
+    }
+    .lp-results-inner { }
+    .lp-results-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+.lp-results-clear {
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: .72rem;
+      font-weight: 600;
+      font-family: var(--font-h);
+      color: var(--muted);
+      cursor: pointer;
+      transition: border-color .15s, color .15s;
+    }
+    .lp-results-clear:hover { border-color: #ef4444; color: #ef4444; }
+
+    /* ─── EXPLORE SECTION — more prominent on landing ─── */
+    .explore-wrap {
+      padding: 24px 24px 32px;
+    }
+    .explore-label {
+      font-family: var(--font-h);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--subtle);
+      margin-bottom: 6px;
+    }
+    .lp-explore-heading {
+      font-family: var(--font-h);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -.01em;
+      margin-bottom: 16px;
+    }
+    .area-tile {
+      padding: 14px 14px 12px;
+    }
+    .area-icon { font-size: 22px; margin-bottom: 6px; }
+    .area-title { font-size: .85rem; }
+    .area-tags { font-size: .71rem; }
+
+    /* Hide the old hero and gallery sections on landing page
+       (they are replaced by lp-hero and lp-results-wrap) */
+    .hero { display: none; }
+    .gallery-wrap { display: none; }
+
+    /* ─── DARK MODE: gradient overrides ─── */
+    [data-theme="dark"] .hero,
+    [data-theme="dark"] .lp-hero {
+      background: linear-gradient(135deg, #0A0010 0%, #2D0649 55%, #460078 100%);
+    }
+    [data-theme="dark"] .area-header { filter: brightness(.92); }
+
+    /* Dark mode: tag color fixes for readability */
+    [data-theme="dark"] .tag-security    { background: rgba(255,160,0,.18); color: #FFB840; }
+    [data-theme="dark"] .tag-hr          { background: rgba(64,209,255,.15); color: #40D1FF; }
+    [data-theme="dark"] .tag-payroll     { background: rgba(239,68,68,.18); color: #FCA5A5; }
+    [data-theme="dark"] .tag-learning    { background: rgba(236,72,153,.15); color: #F9A8D4; }
+    [data-theme="dark"] .tag-onboarding  { background: rgba(186,252,88,.12); color: #BAFC58; }
+    [data-theme="dark"] .chip-region     { background: rgba(64,209,255,.15); color: #40D1FF; border-color: rgba(64,209,255,.25); }
+    [data-theme="dark"] .chip-user       { background: rgba(186,252,88,.12); color: #BAFC58; border-color: rgba(186,252,88,.25); }
+
+    /* Dark mode: misc surface fixes */
+    [data-theme="dark"] .modal-close:hover { background: rgba(239,68,68,.2); color: #FCA5A5; }
+    [data-theme="dark"] .loom-embed { background: var(--hover-bg); }
+[data-theme="dark"] .lp-results-clear:hover { border-color: #ef4444; color: #FCA5A5; }
+
+    /* ─── DARK MODE TOGGLE BUTTON ─── */
+    .theme-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px; height: 32px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      color: var(--muted);
+      transition: all .15s;
+      flex-shrink: 0;
+    }
+    .theme-toggle:hover {
+      background: var(--hover-bg);
+      color: var(--purple);
+      border-color: var(--violet);
+    }
+    .theme-icon-dark { display: none; }
+    [data-theme="dark"] .theme-icon-light { display: none; }
+    [data-theme="dark"] .theme-icon-dark  { display: block; }
+
+    /* ─── NAV SEARCH ─── */
+    .nav-search-box {
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--rs);
+      padding: .3rem .65rem;
+      width: 220px;
+      transition: border-color .15s, width .2s;
+    }
+    .nav-search-box:focus-within {
+      border-color: var(--violet);
+      width: 260px;
+    }
+    .nav-search-box svg { flex-shrink: 0; color: var(--subtle); }
+    .nav-search-box input {
+      flex: 1;
+      border: none;
+      background: none;
+      font-family: var(--font-b);
+      font-size: .78rem;
+      color: var(--ink);
+      outline: none;
+      min-width: 0;
+    }
+    .nav-search-box input::placeholder { color: var(--subtle); }
+    .nav-search-clear {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--subtle);
+      padding: 0;
+      font-size: .8rem;
+      line-height: 1;
+    }
+    .nav-search-clear.show { display: block; }
+    .nav-search-clear:hover { color: var(--ink); }
+    @media (max-width: 768px) { .nav-search-box { display: none; } }
+
+    /* ─── RELEASE REPORT ─── */
+    .report-wrap { padding: 0 0 48px; }
+    .report-hero {
+      background: linear-gradient(135deg, #0A0010 0%, #1a0835 40%, #2D0649 70%, #460078 100%);
+      padding: 32px 32px 28px;
+      color: #fff;
+    }
+    .report-hero-label { font-size: .7rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; opacity: .55; margin-bottom: 6px; }
+    .report-hero h1 { font-family: var(--font-h); font-size: 1.8rem; font-weight: 800; color: #fff; margin-bottom: 6px; }
+    .report-hero p { opacity: .65; font-size: .82rem; }
+    .report-body { padding: 28px 28px 0; max-width: 960px; }
+    .report-section { margin-bottom: 36px; }
+    .report-section-title {
+      font-family: var(--font-h); font-size: .72rem; font-weight: 700;
+      letter-spacing: .07em; text-transform: uppercase; color: var(--subtle);
+      margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
+    }
+    /* Stat cards */
+    .report-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 36px; }
+    @media (max-width: 680px) { .report-stats { grid-template-columns: repeat(2,1fr); } }
+    .rstat {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--r);
+      padding: 18px 20px; display: flex; flex-direction: column; gap: 4px;
+    }
+    .rstat-val { font-family: var(--font-h); font-size: 2rem; font-weight: 800; color: var(--purple); line-height: 1; }
+    .rstat-label { font-size: .72rem; color: var(--subtle); font-weight: 500; }
+    /* Bar chart */
+    .rbar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .rbar-label { font-size: .78rem; font-weight: 500; color: var(--ink); width: 150px; flex-shrink: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rbar-track { flex: 1; background: var(--border); border-radius: 99px; height: 8px; overflow: hidden; }
+    .rbar-fill { height: 100%; border-radius: 99px; transition: width .4s ease; }
+    .rbar-count { font-size: .75rem; color: var(--subtle); width: 30px; text-align: right; flex-shrink: 0; }
+    /* Trend chart */
+    .trend-chart { display: flex; align-items: flex-end; gap: 6px; }
+    .trend-col { display: flex; flex-direction: column; align-items: center; gap: 4px; flex: 1; }
+    .trend-bar-wrap { height: 100px; display: flex; align-items: flex-end; width: 100%; }
+    .trend-bar { width: 100%; background: var(--purple); border-radius: 4px 4px 0 0; opacity: .85; transition: height .4s ease; position: relative; }
+    .trend-bar:hover { opacity: 1; }
+    .trend-bar[data-tip]:hover::after { content: attr(data-tip); position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--white); font-size: .65rem; padding: 3px 7px; border-radius: 4px; white-space: nowrap; pointer-events: none; }
+    .trend-month { font-size: .6rem; color: var(--subtle); text-align: center; }
+    /* Two-col layout */
+    .report-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 680px) { .report-two-col { grid-template-columns: 1fr; } }
+    .report-panel { background: var(--card); border: 1px solid var(--border); border-radius: var(--r); padding: 20px; }
+    .report-panel-title { font-family: var(--font-h); font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--subtle); margin-bottom: 14px; }
+    /* Donut-style region pills */
+    .region-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .region-pill { font-size: .7rem; background: var(--fog); color: var(--purple); border-radius: 99px; padding: 2px 8px; font-weight: 600; min-width: 32px; text-align: center; }
+    .region-label { font-size: .78rem; color: var(--ink); flex: 1; }
+    .region-pct { font-size: .72rem; color: var(--subtle); }
+  </style>
+</head>
+<body>
+
+<!-- ═══ SIDEBAR OVERLAY ═══ -->
+<div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
+
+<nav>
+  <a href="#" class="nav-logo" onclick="exitSubPage(); return false;">
+    <svg class="nav-eh-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" fill="currentColor">
+      <path d="M108.11,259.66c3.71,0,6.15-1.79,7.42-3.79.16-.25.51-.28.7-.06l3.03,3.34c.15.16.16.42.02.58-2.19,2.58-5.95,4.66-11.36,4.66-8.24,0-12.44-5.48-12.44-12.58s4.72-12.68,12.4-12.68,11.33,4.8,11.28,13.64c0,.24-.2.44-.45.44h-16.96c-.28,0-.49.25-.44.53.67,3.91,3.35,5.93,6.8,5.93h0ZM101.94,249.36h10.94c.28,0,.48-.25.44-.52-.51-3.22-2.52-5-5.45-5-2.75,0-5.41,1.59-6.36,4.95-.08.28.13.57.43.57ZM155.17,250.53c0-4.4-1.73-6.5-5.15-6.5s-5.48,2.43-5.48,6.83v12.47c0,.25-.2.44-.44.44h-4.63c-.25,0-.44-.2-.44-.44v-12.38c0-4.86-1.4-6.93-4.91-6.93-4.12,0-5.71,3.74-5.71,7.72v11.58c0,.25-.2.44-.44.44h-4.63c-.25,0-.44-.2-.44-.44v-23.16c0-.25.2-.44.44-.44h4.32c.27,0,.48.24.44.51l-.49,3.31c-.07.49.59.72.83.29,1.49-2.69,3.89-4.71,7.69-4.71,3.06,0,5.96,1.43,7.42,4.79.15.34.62.35.8.03,1.51-2.72,3.97-4.82,7.69-4.82,4.91,0,8.65,3.41,8.65,10.67v13.54c0,.25-.2.44-.44.44h-4.63c-.25,0-.44-.2-.44-.44v-12.8h0ZM180.05,264.38c-3.51,0-6.06-1.4-7.67-3.58-.25-.34-.8-.16-.8.27v11.38c0,.25-.2.44-.44.44h-4.63c-.25,0-.44-.2-.44-.44v-32.28c0-.25.2-.44.44-.44h4.28c.27,0,.48.24.44.51l-.42,3.04c-.07.48.57.71.82.3,1.56-2.6,4.29-4.45,8.42-4.45,5.94,0,10.67,4.4,10.67,12.63s-4.72,12.63-10.67,12.63h0ZM171.58,251.8c0,5.38,2.81,7.86,6.69,7.86s6.6-2.43,6.6-7.86-2.67-7.91-6.6-7.91-6.69,2.48-6.69,7.91ZM194.64,229.38h4.63c.25,0,.44.2.44.44v33.5c0,.25-.2.44-.44.44h-4.63c-.25,0-.44-.2-.44-.44v-33.5c0-.25.2-.44.44-.44ZM215.81,264.38c-6.92,0-12.77-4.45-12.77-12.63s5.85-12.63,12.77-12.63,12.77,4.54,12.77,12.63-5.8,12.63-12.77,12.63ZM208.89,251.75c0,5.34,3.23,7.86,6.92,7.86s6.93-2.53,6.93-7.86-3.23-7.81-6.93-7.81-6.92,2.57-6.92,7.81ZM232.74,273.36c-2.03,0-3.9-.6-5.17-1.57-.18-.14-.24-.38-.13-.57l2.04-3.74c.14-.27.51-.31.72-.09.8.83,1.82,1.3,3.01,1.3,1.68,0,3.04-1.36,4.12-4.82l.05-.05-9.75-23.48c-.12-.29.09-.62.41-.62h4.97c.19,0,.35.11.42.28l6.21,16.26c.15.38.69.38.83,0l6.12-16.25c.06-.17.23-.29.42-.29h4.78c.32,0,.53.32.41.62l-10.41,25.12c-2.43,5.89-5.14,7.91-9.03,7.91h0ZM287.17,250.53c0-4.4-1.73-6.5-5.15-6.5s-5.48,2.43-5.48,6.83v12.47c0,.25-.2.44-.44.44h-4.63c-.25,0-.44-.2-.44-.44v-12.38c0-4.86-1.4-6.93-4.91-6.93-4.12,0-5.71,3.74-5.71,7.72v11.58c0,.25-.2.44-.44.44h-4.63c-.25,0-.44-.2-.44-.44v-23.16c0-.25.2-.44.44-.44h4.33c.27,0,.48.24.44.51l-.49,3.31c-.07.49.59.72.83.29,1.49-2.69,3.89-4.71,7.69-4.71,3.06,0,5.96,1.43,7.42,4.79.15.34.62.35.8.03,1.51-2.72,3.97-4.82,7.69-4.82,4.91,0,8.65,3.41,8.65,10.67v13.54c0,.25-.2.44-.44.44h-4.63c-.25,0-.44-.2-.44-.44v-12.8h0ZM308.3,259.66c3.71,0,6.15-1.79,7.42-3.79.16-.25.5-.28.7-.06l3.03,3.34c.15.16.16.42.01.58-2.19,2.58-5.95,4.66-11.36,4.66-8.24,0-12.44-5.48-12.44-12.58s4.73-12.68,12.4-12.68,11.33,4.8,11.28,13.64c0,.24-.2.44-.45.44h-16.96c-.28,0-.49.25-.44.53.67,3.91,3.35,5.93,6.8,5.93h0ZM302.13,249.36h10.94c.28,0,.48-.25.44-.52-.52-3.22-2.52-5-5.45-5-2.75,0-5.41,1.59-6.36,4.95-.08.28.13.57.43.57ZM340.16,250.77c0-4.96-1.87-6.79-5.57-6.79s-5.99,2.81-5.99,7.11v12.23c0,.25-.2.44-.44.44h-4.63c-.25,0-.44-.2-.44-.44v-23.16c0-.25.2-.44.44-.44h4.32c.27,0,.48.24.44.51l-.51,3.54c-.07.48.58.71.82.29,1.63-2.86,4.25-4.95,8.14-4.95,5.05,0,8.98,3.32,8.98,11.04v13.17c0,.25-.2.44-.44.44h-4.68c-.25,0-.44-.2-.44-.44v-12.56h0ZM352.21,254.7l-.05-9.94c0-.25-.2-.44-.44-.44h-3.93c-.25,0-.44-.2-.44-.44v-3.69c0-.25.2-.44.44-.44h3.93c.25,0,.44-.2.44-.44v-4.67c0-.16.09-.31.23-.39l5.34-3.01h.05v8.07c0,.25.2.44.44.44h8.05c.25,0,.44.2.44.44v3.69c0,.25-.2.44-.44.44h-8.05c-.25,0-.44.2-.44.44v9.47c0,3.88,1.21,5.34,3.55,5.34,1.87,0,3.38-.93,4.41-2.19.19-.23.54-.22.71.03l2.3,3.36c.12.18.1.42-.06.57-1.45,1.44-4.25,3.05-8.11,3.05-5.2,0-8.38-3.18-8.38-9.68h0ZM394.42,250.39c0-4.63-1.83-6.46-5.15-6.46-4.91,0-6.46,3.84-6.46,7.53v11.86c0,.25-.2.44-.44.44h-4.63c-.25,0-.44-.2-.44-.44v-33.5c0-.25.2-.44.44-.44h4.63c.25,0,.44.2.44.44v13.04c0,.43.56.62.81.26,1.63-2.4,4.07-4.01,7.47-4.01,4.68,0,8.84,3.09,8.84,11.09l.05,13.12c0,.25-.2.45-.44.45h-4.67c-.25,0-.44-.2-.44-.44v-12.94h0ZM415.58,259.66c3.71,0,6.15-1.79,7.42-3.79.16-.25.51-.28.7-.06l3.03,3.34c.15.16.16.42.02.58-2.19,2.58-5.95,4.66-11.36,4.66-8.24,0-12.44-5.48-12.44-12.58s4.73-12.68,12.4-12.68,11.33,4.8,11.28,13.64c0,.24-.2.44-.45.44h-16.96c-.28,0-.49.25-.44.53.67,3.91,3.35,5.93,6.8,5.93h0ZM409.41,249.36h10.94c.28,0,.48-.25.44-.52-.52-3.22-2.52-5-5.45-5-2.75,0-5.41,1.59-6.36,4.95-.08.28.13.57.43.57ZM430.37,263.33v-23.16c0-.25.2-.44.44-.44h4.32c.27,0,.48.24.44.51l-.39,2.48c-.08.49.59.72.83.28,1.34-2.42,3.27-3.88,5.86-3.88,1.65,0,3.26.49,4.53,1.42.17.13.22.36.13.55l-2.1,4.4c-.13.27-.47.33-.7.14-.92-.8-2.07-1.22-3.31-1.22-2.67,0-4.54,2.24-4.54,8.42v10.5c0,.25-.2.44-.44.44h-4.63c-.25,0-.44-.2-.44-.44h0ZM458.24,264.38c-6.92,0-12.77-4.45-12.77-12.63s5.85-12.63,12.77-12.63,12.77,4.54,12.77,12.63-5.8,12.63-12.77,12.63ZM451.32,251.75c0,5.34,3.23,7.86,6.92,7.86s6.93-2.53,6.93-7.86-3.23-7.81-6.93-7.81-6.92,2.57-6.92,7.81Z"/>
+      <path d="M70.11,257.33c.8,0,1.55.44,1.95,1.15.38.68.37,1.49-.03,2.16l-.02.03c-2.79,4.44-7.28,7.67-12.34,8.88-1.38.33-2.35,1.58-2.35,3.05,0,1.69,1.36,3.07,3.04,3.07.24,0,.47-.03.71-.08,5.65-1.35,10.78-4.6,14.43-9.17,3.77-4.7,5.76-10.37,5.76-16.4s-1.99-11.7-5.76-16.4c-3.65-4.58-8.78-7.84-14.43-9.18-.23-.06-.47-.08-.71-.08-1.67,0-3.04,1.37-3.04,3.07,0,1.46.96,2.71,2.35,3.05,5.05,1.21,9.55,4.44,12.33,8.86l.03.06c.4.66.41,1.47.03,2.15-.4.71-1.15,1.15-1.95,1.15-.33,0-.64-.07-.95-.21-1.1-.52-2.29-.78-3.52-.78-4.4,0-8.04,3.44-8.29,7.83v.05c-.01.13-.02.23-.02.33v.2c0,.1,0,.21.02.33v.05c.25,4.39,3.9,7.84,8.29,7.84,1.23,0,2.42-.27,3.52-.78.3-.14.62-.21.95-.21"/>
+      <path d="M49.88,224.36c-.24,0-.47.03-.71.08-5.65,1.34-10.78,4.6-14.43,9.17-3.77,4.71-5.76,10.37-5.76,16.4s1.99,11.7,5.76,16.4c3.66,4.57,8.78,7.83,14.43,9.17.24.06.47.08.71.08,1.67,0,3.04-1.37,3.04-3.07,0-1.46-.96-2.71-2.35-3.05-5.05-1.21-9.55-4.44-12.33-8.87l-.03-.05c-.41-.68-.42-1.48-.03-2.16.4-.71,1.15-1.15,1.95-1.15.33,0,.64.07.95.21,1.1.52,2.29.78,3.52.78,4.4,0,8.04-3.44,8.29-7.83v-.05c.01-.12.02-.22.02-.33v-.2c0-.1,0-.21-.02-.33v-.05c-.25-4.39-3.9-7.84-8.29-7.84-1.23,0-2.42.27-3.52.78-.3.14-.62.21-.95.21-.8,0-1.55-.44-1.95-1.15-.38-.68-.37-1.49.03-2.16v-.02l.02-.03c2.78-4.43,7.28-7.66,12.33-8.87,1.38-.33,2.35-1.58,2.35-3.05,0-1.69-1.36-3.07-3.04-3.07"/>
+    </svg>
+  </a>
+  <div class="nav-right">
+    <!-- Nav search -->
+    <div class="nav-search-box">
+      <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><circle cx="6.5" cy="6.5" r="5" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <input type="text" placeholder="Search releases…" onkeydown="if(event.key==='Enter')doSearch(this.value)" id="nav-search-input" />
+      <button class="nav-search-clear" id="nav-search-clear" onclick="clearNavSearch()" title="Clear">✕</button>
+    </div>
+    <!-- Dark / light mode toggle -->
+    <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode" title="Toggle light / dark mode">
+      <!-- Sun icon (light mode) -->
+      <svg class="theme-icon-light" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="5"/>
+        <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+        <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      </svg>
+      <!-- Moon icon (dark mode) -->
+      <svg class="theme-icon-dark" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+    </button>
+    <button class="sidebar-toggle" onclick="toggleSidebar()" aria-label="Toggle menu">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <rect x="2" y="4" width="16" height="2" rx="1" fill="currentColor"/>
+        <rect x="2" y="9" width="16" height="2" rx="1" fill="currentColor"/>
+        <rect x="2" y="14" width="16" height="2" rx="1" fill="currentColor"/>
+      </svg>
+    </button>
+  </div>
+</nav>
+
+<div class="hub-frame">
+  <div class="layout">
+
+<!-- ═══ SIDEBAR ═══ -->
+<aside class="sidebar" id="sidebar">
+
+  <div class="sidebar-inner">
+
+    <a class="snav-link active" data-stab="all" onclick="sidebarNav(this,'all')">
+      <span class="snav-dot" style="background:var(--purple)"></span>
+      Home
+
+    </a>
+
+    <div class="sidebar-divider"></div>
+    <div class="sidebar-section">Product Areas</div>
+
+    <a class="snav-link" data-stab="all-updates" onclick="sidebarNav(this,'all-updates')">
+      <span class="snav-dot" style="background:linear-gradient(135deg,#7622D7,#A569FF)"></span>
+      All Releases
+
+    </a>
+
+    <a class="snav-link" data-stab="heroai" onclick="sidebarNav(this,'heroai')">
+      <span class="snav-dot" style="background:var(--purple)"></span>
+      HeroAI
+
+    </a>
+    <a class="snav-link" data-stab="hr" onclick="sidebarNav(this,'hr')">
+      <span class="snav-dot" style="background:var(--cyan)"></span>
+      HR
+
+    </a>
+    <a class="snav-link" data-stab="payroll" onclick="sidebarNav(this,'payroll')">
+      <span class="snav-dot" style="background:#ef4444"></span>
+      Payroll
+
+    </a>
+    <a class="snav-link" data-stab="recruitment" onclick="sidebarNav(this,'recruitment')">
+      <span class="snav-dot" style="background:var(--violet)"></span>
+      Recruitment
+
+    </a>
+    <a class="snav-link" data-stab="performance" onclick="sidebarNav(this,'performance')">
+      <span class="snav-dot" style="background:#8b5cf6"></span>
+      Performance
+
+    </a>
+    <a class="snav-link" data-stab="security" onclick="sidebarNav(this,'security')">
+      <span class="snav-dot" style="background:#f59e0b"></span>
+      Security
+
+    </a>
+    <a class="snav-link" data-stab="automation" onclick="sidebarNav(this,'automation')">
+      <span class="snav-dot" style="background:var(--purple)"></span>
+      Automations
+
+    </a>
+    <a class="snav-link" data-stab="time" onclick="sidebarNav(this,'time')">
+      <span class="snav-dot" style="background:var(--amber)"></span>
+      Time &amp; Attendance
+
+    </a>
+    <a class="snav-link" data-stab="benefits" onclick="sidebarNav(this,'benefits')">
+      <span class="snav-dot" style="background:#0891b2"></span>
+      Benefits &amp; Perks
+
+    </a>
+    <a class="snav-link" data-stab="learning" onclick="sidebarNav(this,'learning')">
+      <span class="snav-dot" style="background:#ec4899"></span>
+      Learning
+
+    </a>
+    <a class="snav-link" data-stab="onboarding" onclick="sidebarNav(this,'onboarding')">
+      <span class="snav-dot" style="background:#16a34a"></span>
+      Onboarding
+
+    </a>
+    <a class="snav-link" data-stab="contractors" onclick="sidebarNav(this,'contractors')">
+      <span class="snav-dot" style="background:#00897b"></span>
+      Contractors
+
+    </a>
+
+    <div class="sidebar-divider"></div>
+    <div class="sidebar-section">Resources</div>
+
+    <a class="snav-link" data-stab="release-report" onclick="sidebarNav(this,'release-report')">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;opacity:.7">
+        <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
+      </svg>
+      Release Report
+    </a>
+
+    <a class="snav-link" href="https://help.employmenthero.com/hc/en-au" target="_blank" rel="noopener">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;opacity:.7">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+      </svg>
+      Help Centre
+      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-left:auto;opacity:.4;flex-shrink:0">
+        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
+      </svg>
+    </a>
+
+  </div>
+</aside>
+
+    <!-- ═══ MAIN CONTENT ═══ -->
+    <div class="main-content">
+<!-- ═══ PRODUCT AREA HEADER (sub-page mode) ═══ -->
+<div class="area-header" id="area-header">
+  <div class="area-header-inner">
+    <a class="area-header-back" onclick="exitSubPage()">← Back to all releases</a>
+    <div class="area-header-main">
+      <div class="area-header-icon-wrap"><span id="ah-icon"></span></div>
+      <div class="area-header-meta">
+        <h1 id="ah-name"></h1>
+        <p id="ah-desc"></p>
+        <div class="area-header-stats">
+          <div class="area-header-stat">
+            <strong id="ah-stat-month">—</strong>
+            <span>This month</span>
+          </div>
+          <div class="area-header-stat-div"></div>
+          <div class="area-header-stat">
+            <strong id="ah-stat-3months">—</strong>
+            <span>Last 3 months</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ LANDING HERO ═══ -->
+<div class="lp-hero">
+  <div class="lp-hero-inner">
+    <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(186,252,88,0.15);border:1px solid rgba(186,252,88,0.35);border-radius:20px;padding:4px 12px;margin-bottom:14px;">
+      <span style="width:6px;height:6px;border-radius:50%;background:#BAFC58;flex-shrink:0;display:inline-block;"></span>
+      <span style="font-family:var(--font-h);font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#BAFC58;">Product changelog</span>
+    </div>
+
+    <h1 class="lp-h1">Releases since we last met.<br><span>Here's the proof.</span></h1>
+    <p class="lp-sub">Every feature, fix and improvement we've shipped since we last spoke — for Global, AU and NZ markets. No fluff, no spin.</p>
+
+    <!-- Stats -->
+    <div class="lp-stats">
+      <div class="lp-stat-card lp-stat-areas">
+        <strong id="lp-stat-week">—</strong>
+        <span>This week</span>
+      </div>
+      <div class="lp-stat-card">
+        <strong id="lp-stat-month">—</strong>
+        <span>This month</span>
+      </div>
+      <div class="lp-stat-card">
+        <strong id="lp-stat-6months">—</strong>
+        <span>Last 6 months</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="ntw-wrap">
+  <div class="ntw-inner">
+    <div class="ntw-label">Hot off the press <span class="ntw-daterange" id="ntw-daterange"></span></div>
+    <div class="ntw-chips" id="ntw-chips"></div>
+  </div>
+</div>
+
+<!-- ═══ AREA SUBTAB ROW ═══ -->
+<div class="lp-subtabs-wrap" id="lp-subtabs-wrap" style="display:none;">
+  <div class="subtabs-row show" id="lp-subtabs-row"></div>
+</div>
+
+<!-- ═══ LANDING SEARCH RESULTS ═══ -->
+<div class="lp-results-wrap" id="lp-results-wrap" style="display:none;">
+  <div class="lp-results-inner">
+    <div class="lp-results-header">
+      <span id="lp-results-label"></span>
+      <button class="lp-results-clear" onclick="clearNavSearch()">✕ Clear search</button>
+    </div>
+    <div class="cards-grid" id="lp-cards-grid"></div>
+  </div>
+</div>
+
+<!-- ═══ RELEASE REPORT ═══ -->
+<div class="report-wrap" id="report-wrap" style="display:none;"></div>
+
+<!-- ═══ EXPLORE BY PRODUCT AREA ═══ -->
+<div class="explore-wrap">
+  <div class="explore-inner">
+    <div class="explore-label">Explore by product area</div>
+    <div class="lp-explore-heading">Find what matters to you.</div>
+    <div class="area-grid">
+
+      <div class="area-tile" onclick="goToArea('heroai')">
+        <div class="area-icon">🤖</div>
+        <div class="area-title">HeroAI Hub</div>
+        <div class="area-tags">EH Work App · Leave intelligence · Recruitment AI</div>
+      </div>
+
+      <div class="area-tile" onclick="goToArea('hr')">
+        <div class="area-icon">👥</div>
+        <div class="area-title">HR Platform</div>
+        <div class="area-tags">Core HR · Leave · Documents · Performance</div>
+      </div>
+
+      <div class="area-tile" onclick="goToArea('payroll')">
+        <div class="area-icon">💰</div>
+        <div class="area-title">Payroll</div>
+        <div class="area-tags">AU · NZ · eOS</div>
+      </div>
+
+      <div class="area-tile" onclick="goToArea('time')">
+        <div class="area-icon">🕐</div>
+        <div class="area-title">Rostering &amp; Timesheets</div>
+        <div class="area-tags">Auto-rostering · Overtime tracking · Bulk actions</div>
+      </div>
+
+      <div class="area-tile" onclick="goToArea('recruitment')">
+        <div class="area-icon">🔍</div>
+        <div class="area-title">Recruitment</div>
+        <div class="area-tags">ATS &amp; Integrations · HeroAI shortlisting · Jobseeker experience</div>
+      </div>
+
+      <div class="area-tile" onclick="goToArea('learning')">
+        <div class="area-icon">🎓</div>
+        <div class="area-title">Learning</div>
+        <div class="area-tags">Go1 · Certifications</div>
+      </div>
+
+      <div class="area-tile" onclick="goToArea('heroai','heroai-work')">
+        <div class="area-icon">📱</div>
+        <div class="area-title">EH Work App</div>
+        <div class="area-tags">iOS &amp; Android releases · Mobile features · HeroAI on mobile</div>
+      </div>
+
+      <div class="area-tile" onclick="goToArea('performance')">
+        <div class="area-icon">🎯</div>
+        <div class="area-title">Performance Management</div>
+        <div class="area-tags">Goals · Disciplinary reporting</div>
+      </div>
+
+      <div class="area-tile" onclick="goToArea('security')">
+        <div class="area-icon">🔒</div>
+        <div class="area-title">Security &amp; ITOps</div>
+        <div class="area-tags">2FA &amp; Auth · Account recovery · Threat detection</div>
+      </div>
+
+      <div class="area-tile" onclick="goToArea('automation')">
+        <div class="area-icon">⚡</div>
+        <div class="area-title">Automations</div>
+        <div class="area-tags">Custom Forms · Workflows · Approval audit trails</div>
+      </div>
+
+      <div class="area-tile" onclick="goToArea('benefits')">
+        <div class="area-icon">💎</div>
+        <div class="area-title">Benefits &amp; Perks</div>
+        <div class="area-tags">HeroPoints · Group benefits · Perks</div>
+      </div>
+
+      <div class="area-tile" onclick="goToArea('onboarding')">
+        <div class="area-icon">🚀</div>
+        <div class="area-title">Digital Onboarding</div>
+        <div class="area-tags">IO ANZ · IO NZ · IO Global · Pay run setup</div>
+      </div>
+
+      <div class="area-tile" onclick="goToArea('contractors')">
+        <div class="area-icon">🤝</div>
+        <div class="area-title">Contractors</div>
+        <div class="area-tags">Classification · Custom fields · Payroll codes · Learning access</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="25 218 105 65" fill="currentColor" style="vertical-align:middle;margin-right:5px;opacity:.65">
+        <path d="M70.11,257.33c.8,0,1.55.44,1.95,1.15.38.68.37,1.49-.03,2.16l-.02.03c-2.79,4.44-7.28,7.67-12.34,8.88-1.38.33-2.35,1.58-2.35,3.05,0,1.69,1.36,3.07,3.04,3.07.24,0,.47-.03.71-.08,5.65-1.35,10.78-4.6,14.43-9.17,3.77-4.7,5.76-10.37,5.76-16.4s-1.99-11.7-5.76-16.4c-3.65-4.58-8.78-7.84-14.43-9.18-.23-.06-.47-.08-.71-.08-1.67,0-3.04,1.37-3.04,3.07,0,1.46.96,2.71,2.35,3.05,5.05,1.21,9.55,4.44,12.33,8.86l.03.06c.4.66.41,1.47.03,2.15-.4.71-1.15,1.15-1.95,1.15-.33,0-.64-.07-.95-.21-1.1-.52-2.29-.78-3.52-.78-4.4,0-8.04,3.44-8.29,7.83v.05c-.01.13-.02.23-.02.33v.2c0,.1,0,.21.02.33v.05c.25,4.39,3.9,7.84,8.29,7.84,1.23,0,2.42-.27,3.52-.78.3-.14.62-.21.95-.21"/>
+        <path d="M49.88,224.36c-.24,0-.47.03-.71.08-5.65,1.34-10.78,4.6-14.43,9.17-3.77,4.71-5.76,10.37-5.76,16.4s1.99,11.7,5.76,16.4c3.66,4.57,8.78,7.83,14.43,9.17.24.06.47.08.71.08,1.67,0,3.04-1.37,3.04-3.07,0-1.46-.96-2.71-2.35-3.05-5.05-1.21-9.55-4.44-12.33-8.87l-.03-.05c-.41-.68-.42-1.48-.03-2.16.4-.71,1.15-1.15,1.95-1.15.33,0,.64.07.95.21,1.1.52,2.29.78,3.52.78,4.4,0,8.04-3.44,8.29-7.83v-.05c.01-.12.02-.22.02-.33v-.2c0-.1,0-.21-.02-.33v-.05c-.25-4.39-3.9-7.84-8.29-7.84-1.23,0-2.42.27-3.52.78-.3.14-.62.21-.95.21-.8,0-1.55-.44-1.95-1.15-.38-.68-.37-1.49.03-2.16v-.02l.02-.03c2.78-4.43,7.28-7.66,12.33-8.87,1.38-.33,2.35-1.58,2.35-3.05,0-1.69-1.36-3.07-3.04-3.07"/>
+      </svg>employment hero
+    </div>
+    <p>Making employment easier for every Australian business. &nbsp;&middot;&nbsp; <a href="https://employmenthero.com" target="_blank" rel="noopener">employmenthero.com</a> &nbsp;&middot;&nbsp; <a href="https://help.employmenthero.com/hc/en-au" target="_blank" rel="noopener">Help Centre</a> &nbsp;&middot;&nbsp; <a href="https://employmenthero.com/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a></p>
+    <p style="margin-top:.35rem;font-size:.68rem;">&copy; 2026 Employment Hero Pty Ltd. All rights reserved.</p>
+  </div>
+</footer>
+
+    </div><!-- /main-content -->
+  </div><!-- /layout -->
+</div><!-- /hub-frame -->
+
+<!-- ═══ MODAL ═══ -->
+<div class="modal-bg" id="modal-bg" onclick="handleBgClick(event)">
+  <div class="modal" id="modal">
+    <div class="modal-head">
+      <div class="modal-head-top">
+        <h2 id="modal-title"></h2>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <div class="modal-head-chips" id="modal-chips"></div>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<!-- ═══ SCRIPTS ═══ -->
+<script>
+/* ────────────────────────────
+   RELEASE DATA
+──────────────────────────────*/
+const releases = {
+  'find-talent-personalised-messaging': {
+    title: 'Personalised Candidate Messaging in Find Talent',
+    tag: '🎯 Recruitment', tagClass: 'tag-recruitment',
+    date: '15 May 2026', plan: 'Find Talent users', region: '🌐 Global', users: 'Recruiters · Hirers',
+    problem: 'SMS and email copy sent to candidates was identical for automated invites and hand-selected invitations, diluting perceived intent and lowering candidate response and conversion.',
+    features: [
+      '"Contact candidate" option with a personalised message field at the point of invitation',
+      'Message embedded in the candidate\'s "Send message to hiring manager" page for direct reply',
+      'Outbound message and replies surfaced in the hirer\'s comms pane with reply notifications',
+      'SMS and email copy updated to clearly indicate the candidate was hand-selected'
+    ],
+    audience: 'Recruiters and hirers using Find Talent who want higher response rates from hand-picked candidates.',
+    loomUrl: 'https://www.loom.com/share/0645433bf98047eaa452b00c6293c7e6'
+  },
+  'contractor-unavailability-self-service': {
+    title: 'Contractor Unavailability Self-Service',
+    tag: '👔 HR', tagClass: 'tag-hr',
+    date: '15 May 2026', plan: 'Essentials and above', region: '🌐 Global', users: 'Contractors · Managers · Admins',
+    problem: 'Independent contractors had no way to record unavailability, creating misclassification risk when they used the employee leave system.',
+    features: [
+      'Dedicated Unavailability section for contractors under Time > Unavailability',
+      'Contractors record unavailability instantly with no approval required; managers auto-notified',
+      'Managers view contractor unavailability alongside employee leave, with a filter for employees, contractors or both',
+      'Future unavailability periods auto-cancelled when a contractor is offboarded'
+    ],
+    audience: 'Organisations engaging independent contractors who need to track availability without payroll misclassification risk.'
+  },
+  'ats-email-templates-branding': {
+    title: 'ATS System Email Templates & Branding',
+    tag: '🎯 Recruitment', tagClass: 'tag-recruitment',
+    date: '13 May 2026', plan: 'Recruitment / ATS users', region: '🌐 Global', users: 'Recruiters · Org Admins',
+    problem: 'System emails to candidates carried Employment Hero branding and could not be customised, weakening the hiring company\'s brand and limiting communication control.',
+    features: [
+      'Company email branding — system emails now display the hiring company\'s own logo and brand colour automatically',
+      'Customisable automated candidate emails (screening questions, interview reminders, referee emails) with toggle-off where applicable',
+      'AI writing assistance in the email composer to generate or improve drafts, preserving original content on failure'
+    ],
+    audience: 'Recruiters and admins in any region using the ATS who want branded, customisable candidate communications.',
+    loomUrl: 'https://www.loom.com/share/8ea91d6956274ef89801561b348db716'
+  },
+  'permissions-scope-exclusions': {
+    title: 'Standardised Permission Scopes & Exclusions',
+    tag: '🔒 Security', tagClass: 'tag-security',
+    date: '12 May 2026', plan: 'Employment Unlimited (rolling out)', region: '🌐 Global', users: 'HR Admins',
+    problem: 'Permissions did not work consistently across scopes, and there was no way to exclude specific individuals, groups, locations or worksites from a permission group — a top customer pain point (50+ requests).',
+    features: [
+      'Scope expansion — existing employee permissions now work for all scopes (All employees, Groups, Locations, Worksites)',
+      'Exclusions — exclude specified individuals, groups, locations and worksites from a permission group',
+      'New UI with reordered flow; permission group members selected first, scope aligned to permission type',
+      'More permissions added incrementally (incl. compliance reports and Lateness Report)'
+    ],
+    audience: 'Organisations needing granular, predictable permission control with the ability to carve out exceptions.'
+  },
+  'do-welcome-video-payroll-responsibilities': {
+    title: 'Digital Onboarding — Welcome Video & Payroll Responsibilities Step',
+    tag: '🚀 Onboarding', tagClass: 'tag-onboarding',
+    date: '13 May 2026', plan: 'New Digital Onboarding orgs', region: '🇦🇺 Australia · NZ New Zealand', users: 'Employers · New Hires',
+    problem: 'The onboarding journey relied on a static PDF viewer and lacked a clear step for employers to understand their payroll responsibilities before their first live pay run.',
+    features: [
+      'Embedded welcome video and PDF download button replace the static PDF viewer',
+      'New "Your payroll responsibilities and deadlines" step in the first live pay run section',
+      'Employers review the payroll processing guide, download it, and formally acknowledge their responsibilities'
+    ],
+    audience: 'Auto-provisioned ANZ organisations onboarding via Digital Onboarding.'
+  },
+  'ats-candidate-social-links': {
+    title: 'Candidate Social Profile Links on the ATS',
+    tag: '🎯 Recruitment', tagClass: 'tag-recruitment',
+    date: '12 May 2026', plan: 'Recruitment / ATS users', region: '🌐 Global', users: 'Recruiters',
+    problem: 'Recruiters had to dig through resumes to find a candidate\'s LinkedIn or GitHub presence, slowing assessment.',
+    features: [
+      'LinkedIn and GitHub links auto-detected from resumes and shown on the candidate profile',
+      'One-click open of the candidate\'s profile in a new tab',
+      'Recruiters can add or correct links manually; manual entries replace parsed values'
+    ],
+    audience: 'Recruiters who want quick access to a candidate\'s professional online presence.',
+    loomUrl: 'https://www.loom.com/share/5af87a6e9cf24b5f9603daf95d0a50dc'
+  },
+  'ats-search-match-context': {
+    title: 'ATS Search Match Context',
+    tag: '🎯 Recruitment', tagClass: 'tag-recruitment',
+    date: '12 May 2026', plan: 'Recruitment / ATS users', region: '🌐 Global', users: 'Recruiters',
+    problem: 'Search returned matching candidates with no indication of where the match came from, forcing recruiters to scan every profile.',
+    features: [
+      'Match chips on candidate cards show which sections matched (Skills, Work Experience, Education, Certifications)',
+      'Matched terms highlighted directly within the profile, with match badges on section headings',
+      'Matching covers all key profile areas'
+    ],
+    audience: 'Recruiters searching large candidate pools who want to confirm relevance at a glance.',
+    loomUrl: 'https://www.loom.com/share/a08aea611d87448bb0097b9860fe6235'
+  },
+  'ats-position-description': {
+    title: 'Position Description in ATS',
+    tag: '🎯 Recruitment', tagClass: 'tag-recruitment',
+    date: '12 May 2026', plan: 'Recruitment / ATS users', region: '🌐 Global', users: 'Recruiters · Candidates',
+    problem: 'There was no way to attach a formal Position Description to a job or surface it to candidates, and it wasn\'t used to improve hiring criteria.',
+    features: [
+      'Upload a PD (PDF or Word) when creating or editing a job, with a visibility toggle for the public careers page',
+      'Position Description consumed alongside the Job Description to generate more accurate Hiring Criteria',
+      'Candidates see a clearly labelled "Position Description" section; PDFs open in a new tab, no login required'
+    ],
+    audience: 'Recruiters wanting better-informed applicants and more accurate AI hiring criteria.',
+    loomUrl: 'https://www.loom.com/share/dc4193d75cba498e8cf51a9e8dabbdbf'
+  },
+  'hero-foundation-direct-signup': {
+    title: 'Hero Foundation — Direct Sign-Up Flow',
+    tag: '🎯 Recruitment', tagClass: 'tag-recruitment',
+    date: '13 May 2026', plan: 'EH Jobs candidates', region: '🇦🇺 Australia', users: 'Jobseekers',
+    problem: 'Hero Foundation required every candidate to be referred by a partner organisation, blocking anyone who discovered it independently and capping talent pool growth.',
+    features: [
+      'Direct sign-up URL for candidates not referred by a partner organisation',
+      'Eligibility gate with two short questions (employment status and fortnightly income)',
+      'Candidates with a CV on file skip the upload step; consolidated legal-approved consent statement',
+      'Dedicated success page prompting candidates to start browsing jobs'
+    ],
+    audience: 'EH Jobs candidates across Brisbane, Sydney and Melbourne reached via email campaign.',
+    loomUrl: 'https://www.loom.com/share/04176ed1152f4d9d954df8aa49958aaf'
+  },
+  'roster-work-types-open-shifts': {
+    title: 'Work Types on Open Shifts',
+    tag: '🕐 Time & Attendance', tagClass: 'tag-time',
+    date: '13 May 2026', plan: 'Work sites & position rostering', region: '🌐 Global', users: 'Managers',
+    problem: 'Managers had to edit and add work types after a shift was claimed, creating retrospective admin work and payroll-accuracy risk.',
+    features: [
+      'Choose a work type when creating an open shift, before anyone has claimed it',
+      'Work type dropdown populates with viable options based on the bidding list, updating dynamically',
+      '"No shared work type" label when there are none; supported on web and mobile'
+    ],
+    audience: 'Organisations using work sites and position rostering that need work types captured up-front.',
+    loomUrl: ''
+  },
+  'account-recovery-email-change': {
+    title: 'Self-Service Account Email Change via Account Recovery',
+    tag: '🔒 Security', tagClass: 'tag-security',
+    date: '13 May 2026', plan: 'All plans', region: '🌐 Global', users: 'All Users',
+    problem: 'Users who lost access to both their account email and 2FA had to contact Customer Care manually and email sensitive identity documents — slow and risky.',
+    features: [
+      'New "Also lost access to your email?" entry point on the MFA challenge screen',
+      'Recovery links routed to the user\'s new email as an immediate verification step',
+      'Atomic approvals update the account email and reset 2FA simultaneously',
+      '"New Email Unavailable" conflict flow and automated notifications to old and new addresses'
+    ],
+    audience: 'Any organisation whose users go through the CX-supported Account Recovery flow.'
+  },
+  'roster-future-timesheets-block': {
+    title: 'Block Future-Dated Timesheets',
+    tag: '🕐 Time & Attendance', tagClass: 'tag-time',
+    date: '13 May 2026', plan: 'All organisations', region: '🌐 Global', users: 'HR Admins · Managers',
+    problem: 'Future-dated timesheets could be created accidentally, causing confusion at approval and extra payroll cleanup.',
+    features: [
+      'New org-level setting to block employees and managers from creating future-dated timesheets',
+      'Improves timesheet accuracy before approval and payroll',
+      'Disabled by default so existing workflows are unaffected'
+    ],
+    audience: 'Organisations wanting cleaner, more accurate timesheet data before payroll.',
+    loomUrl: 'https://www.loom.com/share/04dfddc770504656878b68a966ef127a'
+  },
+  'roster-lightspeed-pos': {
+    title: 'Lightspeed (O-Series) POS Sales Sync',
+    tag: '🕐 Time & Attendance', tagClass: 'tag-time',
+    date: '13 May 2026', plan: 'Work sites & position rostering', region: '🌐 Global', users: 'Managers',
+    problem: 'Sales data had to be uploaded manually, leaving managers without near real-time visibility for forecasting and staffing.',
+    features: [
+      'Connect Lightspeed (O-Series, formerly Kounta) to bring sales data into your roster',
+      'Sales data syncs every 15 minutes, removing manual uploads',
+      'Replace or supplement manually uploaded data to support forecasting and staffing decisions'
+    ],
+    audience: 'Hospitality and retail businesses using work sites and position rostering with Lightspeed POS.',
+    loomUrl: 'https://www.loom.com/share/b1144fccd9ec41b98a24d1c0818dc3b4'
+  },
+  'payroll-sender-name-registration': {
+    title: 'SMS Sender Name Registration on Payroll',
+    tag: '🔒 Security', tagClass: 'tag-security',
+    date: '19 May 2026', plan: 'AU Partner / Brand Users', region: '🇦🇺 Australia', users: 'Partner Users',
+    problem: 'ACMA\'s mandatory National SMS Sender ID Register means custom Alphanumeric Sender IDs must be registered by 1 July 2026 or SMS may be blocked or marked "Unverified".',
+    features: [
+      'Register a custom sender name via the Partner Dashboard with documentation as proof',
+      'Alternatively switch to a registered EH sender name such as PAYROLL or EHPayroll',
+      'Reminder emails to Payroll Champions 1 month and 14 days before the deadline'
+    ],
+    audience: 'Australian brands and partners with custom SMS sender names who must comply before 1 July 2026.'
+  },
+  'forms-dynamic-notification-recipients': {
+    title: 'Custom Form Notifications — Roles, Groups & Work Locations',
+    tag: '⚡ Automations', tagClass: 'tag-automation',
+    date: '19 May 2026', plan: 'Global forms users', region: '🌐 Global', users: 'Forms Admins',
+    problem: 'Admins manually maintained notification recipient lists that quickly went stale as managers, group leaders and team structures changed.',
+    features: [
+      'Dynamic role-based recipients (primary/secondary manager, group leader of submitter or affected employee, admins/owners)',
+      'Notify all members of a selected group or work location automatically',
+      'Role recipients resolved dynamically at submission time; invalid recipients skipped without blocking others'
+    ],
+    audience: 'Organisations with changing team structures that need notification routing to scale automatically.',
+    loomUrl: 'https://www.loom.com/share/016e7fe6f0e54ef1a3703eb5a858d64b'
+  },
+  'talent-employee-referral-programme': {
+    title: 'High-Volume Employee Referral Programme — Iteration One',
+    tag: '🎯 Recruitment', tagClass: 'tag-recruitment',
+    date: '18 May 2026', plan: 'Experiment (20 orgs)', region: '🌐 Global', users: 'Employees · Hiring Managers',
+    problem: 'Fewer than 1 in 600 applications came through an intentional employee referral, despite referrals being far more likely to result in a hire.',
+    features: [
+      'Employees browse open roles and refer candidates via a simplified form',
+      'Employees notified when new jobs are published',
+      'Hiring managers can add monetary and Hero Point rewards and filter referred candidates in the ATS'
+    ],
+    audience: 'Initial experiment with 20 high-hiring-activity organisations globally, ahead of broader roll-out.'
+  },
+  'roster-management-filters': {
+    title: 'Roster Management Filters',
+    tag: '🕐 Time & Attendance', tagClass: 'tag-time',
+    date: '19 May 2026', plan: 'Work sites & position rostering', region: '🌐 Global', users: 'Managers',
+    problem: 'Managers had no way to narrow a busy roster, scrolling through everything to find the shifts that mattered across many sites and positions.',
+    features: [
+      'Unified filter bar — filter by work site, position, shift status, work type, employee and group',
+      'General Managers and above get a manager filter; "Hide employees without shifts" reduces clutter',
+      'Out-of-filter shifts shown as dimmed read-only cards; filters are permission-scoped and persist across reloads'
+    ],
+    audience: 'Managers overseeing multiple work sites or position types who need to zero in fast.',
+    loomUrl: 'https://www.loom.com/share/eb31a1614e42411fbd61873ffa20e404'
+  },
+  'heroai-voice-to-text': {
+    title: 'Voice-to-Text for Hero AI',
+    tag: '🤖 Hero AI', tagClass: 'tag-heroai',
+    date: '18 May 2026', plan: 'All users', region: '🌐 Global', users: 'EH Work App Users',
+    problem: 'Typing longer HR questions on mobile was slow and error-prone.',
+    features: [
+      'Tap a microphone button in the Hero AI chat bar and speak your question',
+      'Words transcribed in real time before sending',
+      'Transcript fully editable before sending'
+    ],
+    audience: 'EH Work app users who want a faster way to ask Hero AI questions on the go.'
+  },
+  'eh-work-careers-pillar-move': {
+    title: 'Careers Pillar Moved into the Work Pillar',
+    tag: '👔 HR', tagClass: 'tag-hr',
+    date: '18 May 2026', plan: 'All users', region: '🌐 Global', users: 'EH Work App Users',
+    problem: 'The Careers pillar took up a bottom-nav slot despite not being a daily-use area, cluttering navigation.',
+    features: [
+      'Careers now lives as a tab inside the Work pillar, freeing up the bottom nav',
+      'New glanceable Careers hub surfaces active applications, saved roles and referrals'
+    ],
+    audience: 'EH Work app users wanting a cleaner, more focused bottom navigation.'
+  },
+  'forms-bulk-export-selected': {
+    title: 'Custom Form Bulk Response Actions — Export Selected',
+    tag: '⚡ Automations', tagClass: 'tag-automation',
+    date: '18 May 2026', plan: 'Global forms users', region: '🌐 Global', users: 'Forms Admins',
+    problem: 'Admins could only export all form responses, creating manual filtering work and risk of over-sharing sensitive data.',
+    features: [
+      'Export only selected responses from the bulk action bar',
+      'Export a single response as CSV or PDF from the row menu',
+      'View-only users with response visibility can still export'
+    ],
+    audience: 'Admins managing large form datasets who need targeted, shareable exports.'
+  },
+  'find-talent-matches-jobs-page': {
+    title: 'Find Talent Match Indicators on Jobs Page',
+    tag: '🎯 Recruitment', tagClass: 'tag-recruitment',
+    date: '18 May 2026', plan: 'Find Talent users', region: '🌐 Global', users: 'Recruiters · Hiring Managers',
+    problem: 'Employers underused Find Talent because they didn\'t know a relevant candidate pool existed for their open roles.',
+    features: [
+      'Matches indicator on each job row showing the number of Find Talent candidates',
+      '"View your matches (N)" option in the job row action menu',
+      'Clicking any match CTA opens Find Talent in Job Search mode, pre-filtered for that job'
+    ],
+    audience: 'Recruiters and hiring managers who want candidate discovery surfaced where they already work.',
+    loomUrl: 'https://www.loom.com/share/a0924064d13847d6a29a256db000b678'
+  },
+  'doc-studio-policy-templates-standard': {
+    title: 'Policy Templates for Doc Studio on Standard Plans',
+    tag: '👔 HR', tagClass: 'tag-hr',
+    date: '18 May 2026', plan: 'Standard plan with Doc Studio', region: '🌐 Global', users: 'HR Admins · Owners',
+    problem: 'Policy templates in the in-app editor were only available to Premium and above.',
+    features: [
+      'Select Policy as a template type in Document Templates',
+      'Build and edit reusable policy templates directly in the in-app editor',
+      'Brings Standard plan customers the same policy template experience as higher tiers'
+    ],
+    audience: 'Standard plan organisations with Doc Studio enabled.'
+  },
+  'heroai-widget-freetext-first': {
+    title: 'Hero AI Widget — Freetext-First Entry',
+    tag: '🤖 Hero AI', tagClass: 'tag-heroai',
+    date: '15 May 2026', plan: 'All plans', region: '🌐 AU · NZ', users: 'All Users',
+    problem: 'Users felt forced to use suggested prompts even when they had a specific question in mind.',
+    features: [
+      'Integrated input layout positioning the text box below suggested prompts for a freetext-first flow',
+      'Suggested prompts shown as full-width cards with icons and short descriptions',
+      'Role-aware typewriter placeholders and dynamic UI states (send icon appears only when typing)'
+    ],
+    audience: 'Users across UK, ANZ and CA wanting a more natural way to start a Hero AI conversation.',
+    loomUrl: 'https://www.loom.com/share/c124505795c54b61923edd66ea7bffa8'
+  },
+  'my-documents-consolidation': {
+    title: 'My Documents Consolidated into Profile',
+    tag: '👔 HR', tagClass: 'tag-hr',
+    date: '15 May 2026', plan: 'All plans', region: '🌐 Global', users: 'Employees',
+    problem: 'A redundant "My Documents" entry under Files duplicated the Documents tab in the employee Profile, causing confusion.',
+    features: [
+      '"My Documents" removed from the Files navigation menu',
+      'Old "My Documents" URLs redirect to the Documents tab in the employee Profile',
+      'Onboarding guide updated to remove the old location'
+    ],
+    audience: 'All employees, simplifying how they access their documents.'
+  },
+  'doc-studio-migration-existing-orgs': {
+    title: 'Doc Studio Migration for Existing Organisations (Opt-In)',
+    tag: '👔 HR', tagClass: 'tag-hr',
+    date: '15 May 2026', plan: 'All regions except CA', region: '🌐 Global', users: 'HR Admins',
+    problem: 'Existing organisations had to navigate two legacy editors (Basic PDF and Advanced), creating friction and an outdated experience.',
+    features: [
+      'One unified Doc Studio editor replacing the legacy Basic and Advanced editors',
+      'Searchable expanded variable library, Smart Clauses, multiple signatories and rich media',
+      'Template migration wizard; legacy editors disabled 1 August 2026'
+    ],
+    audience: 'Existing organisations (all regions except CA) opting in to the unified document editor.'
+  },
+  'go1-shareable-links': {
+    title: 'Shareable Go1 Links',
+    tag: '📚 Learning', tagClass: 'tag-learning',
+    date: '21 May 2026', plan: 'Go1 users', region: '🌐 Global', users: 'Go1 Users · EH Support',
+    problem: 'Copying a raw Go1 course URL landed recipients on a login screen they couldn\'t access, because Go1 authenticates via Employment Hero using a one-time token.',
+    features: [
+      'Generate a shareable Employment Hero link directly from any Go1 course page',
+      'Recipients are seamlessly authenticated and land on the specific course',
+      'Works for same-org and cross-org colleagues; safe to paste anywhere with no exposed tokens'
+    ],
+    audience: 'Go1 users who want to share learning content without authentication friction.',
+    loomUrl: 'https://www.loom.com/share/08adc5e336534e3094a73d7fd8e02fc8'
+  },
+  '360-reviews-email-settings': {
+    title: '360 Reviews — Email Settings Visibility',
+    tag: '📈 Performance', tagClass: 'tag-performance',
+    date: '20 May 2026', plan: 'Platinum · Plus · Unlimited · Elite', region: '🌐 Global', users: 'HR Admins',
+    problem: 'HR admins had no visibility or control over the 360 Review emails sent to employees, causing confusion and support tickets.',
+    features: [
+      'View and manage all nine 360 Review email notifications from the organisation email settings page',
+      'Each email shows when it\'s sent, who receives it, and a preview of the content',
+      'Enable or disable any email type; changes apply immediately, including to in-progress cycles'
+    ],
+    audience: 'HR admins running 360 review cycles who want control over notification noise.',
+    loomUrl: 'https://www.loom.com/share/40bf01015aee43a99c4d8cc932468d4c'
+  },
+  'payday-super-qe-mcb': {
+    title: 'Payday Super — Qualifying Earnings & Annual MCB',
+    tag: '💰 Payroll', tagClass: 'tag-payroll',
+    date: '20 May 2026', plan: 'AU Payroll', region: '🇦🇺 Australia', users: 'Payroll Admins · Partners',
+    problem: 'From 1 July 2026, AU employers must calculate and report super using the new Qualifying Earnings framework (replacing OTE) and apply an Annual Maximum Contribution Base cap, with STP including both Code Q and Code L.',
+    features: [
+      'QE classification automated — any pay category with a super rate > 0% is included, with an "Exclude from QE" checkbox for industrial scenarios',
+      'Annual MCB configuration at employee and Pay Rate Template level with in-app prompts',
+      'STP automatically includes Code Q for post-cutover pay runs; new API property added',
+      'Logic activates automatically for pay runs dated on or after 1 July 2026'
+    ],
+    audience: 'AU payroll admins and partners preparing for the Payday Super legislative changes.'
+  },
+  'heroai-tab-bottom-nav': {
+    title: 'Hero AI Tab in Bottom Navigation + Updated Chat UI',
+    tag: '🤖 Hero AI', tagClass: 'tag-heroai',
+    date: '18 May 2026', plan: 'All users', region: '🌐 Global', users: 'EH Work App Users',
+    problem: 'Hero AI lacked a prominent, consistent access point in the EH Work mobile experience.',
+    features: [
+      'New dedicated "Hero AI" tab in the EH Work bottom navigation',
+      'Redesigned pre-conversation chat screen with horizontally scrollable prompt chips',
+      'New layout foundation to support upcoming Hero AI insights'
+    ],
+    audience: 'EH Work app users who want faster, always-available access to Hero AI.',
+    loomUrl: 'https://www.loom.com/share/9c49451735db47178bc4c15d263e12c0'
+  },
+  'heroai-widget-inline-input': {
+    title: 'Hero AI Widget — Inline Chat Input',
+    tag: '🤖 Hero AI', tagClass: 'tag-heroai',
+    date: '18 May 2026', plan: 'All users', region: '🌐 Global', users: 'EH Work App Users',
+    problem: 'The Hero AI widget relied on a "New Chat" button, creating hesitation about what would happen before users started a conversation.',
+    features: [
+      'New inline "Ask me anything…" input directly in the widget',
+      'Rotating typewriter prompt animation showcasing example questions',
+      'Submit questions immediately from the Home Dashboard; recent chats shortcut added'
+    ],
+    audience: 'EH Work app users, reducing the gap between discovery and asking Hero AI a question.',
+    loomUrl: 'https://www.loom.com/share/92e6a94fdf1e42daa0573c690c4a3088'
+  },
+  'mm-uploaded-docs-manager-visibility': {
+    title: 'Split Reporting-Line Access for Uploaded Documents',
+    tag: '👔 HR', tagClass: 'tag-hr',
+    date: '20 May 2026', plan: 'Mid-market', region: '🌐 Global', users: 'HR Admins',
+    problem: 'HR admins could not control whether a sensitive uploaded document was visible to a primary manager, secondary manager, or both.',
+    features: [
+      'Share uploaded documents with the primary manager, secondary manager, both, or neither',
+      'Existing "Direct managers" documents remain visible to both — no access lost',
+      'Pre-release documents open with both manager options pre-selected for review before editing'
+    ],
+    audience: 'Mid-market clients needing granular control over sensitive document visibility.',
+    loomUrl: 'https://www.loom.com/share/48e5856099464f1091a81ab36350fa7c'
+  },
+  'mm-compensation-custom-columns': {
+    title: 'Compensation Management — Custom Data Columns',
+    tag: '📈 Performance', tagClass: 'tag-performance',
+    date: '20 May 2026', plan: 'Mid-market', region: '🌏 AU · NZ', users: 'HR Admins · Managers',
+    problem: 'Compensation reviewers lacked a way to bring contextual data — benchmarks, bonus targets, performance scores — into the review table.',
+    features: [
+      'Add and manage custom columns during cycle setup, hide/show post-launch',
+      'Import values via CSV or XLSX, or edit cells inline in the review table',
+      'Managers view custom columns as read-only context; CSV export includes the data'
+    ],
+    audience: 'AU/NZ/UK mid-market clients running compensation reviews who want richer context for pay decisions.',
+    loomUrl: 'https://www.loom.com/share/eec9b45685fe4cc99b52257bb63e08d0'
+  },
+  'openapi-leave-permissions-alignment': {
+    title: 'OpenAPI Leave Requests — Permissions Alignment',
+    tag: '🔒 Security', tagClass: 'tag-security',
+    date: '19 May 2026', plan: 'OpenAPI users', region: '🌐 Global', users: 'Integration Developers',
+    problem: 'Leave Requests endpoints required admin or owner credentials, blocking HR staff who already had the right in-platform permissions from building integrations.',
+    features: [
+      'API authorisation model for Leave Requests aligned with the UI',
+      'HR staff with the right permissions can now build leave integrations without admin/owner credentials'
+    ],
+    audience: 'Integration developers building leave-related integrations on the OpenAPI.'
+  },
+  'openapi-forms-read-endpoints': {
+    title: 'OpenAPI Forms — Read Endpoints',
+    tag: '🔒 Security', tagClass: 'tag-security',
+    date: '19 May 2026', plan: 'OpenAPI users', region: '🌐 Global', users: 'Integration Developers',
+    problem: 'Form definitions and response data were trapped inside Employment Hero with no programmatic access, forcing manual CSV exports.',
+    features: [
+      'List Forms — paginated list filterable by status and category',
+      'Get Form Detail — single form with sections, questions and answer options',
+      'List Form Responses and Get Form Response Detail with full question-answer pairs'
+    ],
+    audience: 'Integration engineers pulling Custom Forms data into external systems.'
+  },
+  'heroai-tasks-data-lookup': {
+    title: 'Hero AI — Tasks & Checklists Data Lookup',
+    tag: '🤖 Hero AI', tagClass: 'tag-heroai',
+    date: '19 May 2026', plan: 'All organisations', region: '🌐 Global', users: 'All Roles',
+    problem: 'Users couldn\'t ask Hero AI about tasks and onboarding/offboarding checklists.',
+    features: [
+      'Hero AI answers questions about tasks and onboarding/offboarding checklists for all role types',
+      'Examples: tasks due this week for my team, overdue tasks for an employee, who hasn\'t completed a task',
+      'Data lookup only — Hero AI cannot action anything for the user'
+    ],
+    audience: 'All organisations wanting quick natural-language answers about tasks and checklists.'
+  },
+  'recruitment-ai-notetaker': {
+    title: 'AI Notetaker (Closed Beta)',
+    tag: '🤖 Hero AI', tagClass: 'tag-heroai',
+    date: '20 May 2026', plan: 'Recruitment Agent (Closed Beta)', region: '🌐 Global', users: 'Recruiters · Hiring Teams',
+    problem: 'Interviewers had to take manual notes during live interviews, splitting their focus from the conversation.',
+    features: [
+      'AI Notetaker joins live interviews from the meeting waiting room when admitted',
+      'AI summary and per-question Q&A notes surfaced on the Evaluation tab',
+      'Full timestamped transcript and recording link saved automatically to the candidate record',
+      'Enable per-interview or set as a default for a hiring stage'
+    ],
+    audience: 'EH Talent Acquisition team plus 15 customer orgs in closed beta; all Recruitment Agent users to follow.',
+    loomUrl: 'https://www.loom.com/share/9e4d04e5428445a89df2046569ace70c'
+  },
+  'recruitment-google-calendar-ats-sync': {
+    title: 'Google Calendar & ATS Event Sync',
+    tag: '🎯 Recruitment', tagClass: 'tag-recruitment',
+    date: '20 May 2026', plan: 'Recruitment Agent (Closed Beta)', region: '🌐 Global', users: 'Recruiters',
+    problem: 'Rescheduling an interview directly in Google Calendar left the ATS out of date, with wrong joining times for the AI Notetaker.',
+    features: [
+      'Changes in Google Calendar reflected in the ATS instantly, with no manual refresh',
+      'Cancellations flow end-to-end — interview record cancelled and session cleaned up',
+      'Built on EH\'s existing calendar integration with no new moving parts'
+    ],
+    audience: 'Recruiters in the AI Notetaker closed beta cohort; public release to follow.'
+  },
+  'legacy-requisitions-onboarding-approvals-sunset': {
+    title: 'Legacy Requisitions & Onboarding Approvals Removed from Premium',
+    tag: '👔 HR', tagClass: 'tag-hr',
+    date: '22 May 2026', plan: 'Premium (moved to Workflow on higher plans)', region: '🌐 Global', users: 'HR Admins',
+    problem: 'Maintaining both legacy approval features and the Workflow engine created fragmentation across the platform.',
+    features: [
+      'Legacy Requisitions, Onboarding Approvals and Employee File Change Approval removed from Premium',
+      'Features continue via the Workflow-based experience on Platinum, Plus, Unlimited and Elite',
+      'No data deleted — historical workflows migrated and recoverable on upgrade or via export'
+    ],
+    audience: 'Premium-plan clients, consolidated onto the more flexible Workflow engine.'
+  },
+  'heroai-9box-talent-grid': {
+    title: 'Hero AI — 9-Box Talent Grid Insights',
+    tag: '🤖 Hero AI', tagClass: 'tag-heroai',
+    date: '4 June 2026', plan: 'Platinum · Plus · Unlimited · Elite', region: '🌐 Global', users: 'Employees · Managers',
+    problem: 'Understanding 9-Box Talent Grid assessments meant navigating reports manually.',
+    features: [
+      'Employees ask what their 9-box rating means, how it has changed, and their strengths and development areas',
+      'Managers ask how a report is trending, what actions to take, and how their team is distributed',
+      'Respects existing access permissions; available where the 9-Box Talent Grid is enabled'
+    ],
+    audience: 'Employees and managers wanting plain-language insight from talent assessments.',
+    loomUrl: 'https://www.loom.com/share/0c1812898b5f472d873e32975c2d62db'
+  },
+  'heroai-ask-about-goals': {
+    title: 'Hero AI — Ask About Goals',
+    tag: '🤖 Hero AI', tagClass: 'tag-heroai',
+    date: '22 May 2026', plan: 'Performance plans', region: '🌐 Global', users: 'Employees · Managers',
+    problem: 'Getting goal progress insight meant browsing the goals section of the platform manually.',
+    features: [
+      'Employees get goal progress summaries, at-risk goals, and what to focus on next',
+      'Managers list a report\'s priorities, summarise performance, and see at-risk goals across the team',
+      'All answers scoped to data the user is already permitted to see'
+    ],
+    audience: 'Employees and managers wanting instant, conversational goal insights.',
+    loomUrl: 'https://www.loom.com/share/78f41656cc464bd8bacda57a4e6e7be7'
+  },
+  'team-calendar-unified-view': {
+    title: 'Unified Team Calendar',
+    tag: '👔 HR', tagClass: 'tag-hr',
+    date: '21 May 2026', plan: 'Open beta — all orgs', region: '🌐 Global', users: 'Managers',
+    problem: 'Leave and public holidays for a user\'s reports were not available in one unified, scoped view.',
+    features: [
+      'New Team Calendar under the People menu bringing leave and public holidays together',
+      'Switch between periodic views and a monthly calendar view, scoped to the people you\'re responsible for',
+      'Foundation for incorporating more features like rostering over time'
+    ],
+    audience: 'Managers wanting better visibility over their team\'s schedules in one place.',
+    loomUrl: 'https://www.loom.com/share/39a8a22dcb2e4b299b96bba5ad88385d'
+  },
+  'unify-timesheets': {
+    title: 'Unified Timesheets',
+    tag: '🕐 Time & Attendance', tagClass: 'tag-time',
+    date: '21 May 2026', plan: 'Advanced rostering (phased)', region: '🌐 Global', users: 'Managers · Employees',
+    problem: 'The timesheet experience was fragmented across screens depending on the configured entry type, confusing users and adding technical complexity.',
+    features: [
+      'Removes dependency on the Timesheet Entry Type setting for a single unified workflow',
+      'Submit hours-based or start/finish times for a single day or a whole week',
+      'Timesheet details auto-inferred from employee profile data where possible'
+    ],
+    audience: 'Organisations using work sites and positions, releasing in phased batches.',
+    loomUrl: ''
+  },
+  'recruitment-talent-pool-search-tags': {
+    title: 'Talent Pool — Search, Tags & Affinda Deprecation',
+    tag: '🎯 Recruitment', tagClass: 'tag-recruitment',
+    date: '20 May 2026', plan: 'Recruitment users', region: '🌐 Global', users: 'Recruiters',
+    problem: 'Recruiters couldn\'t reliably find candidates in their talent pool — inaccurate search, no location filter, and tags not visible.',
+    features: [
+      'Improved search accuracy for name, email and phone, plus a location filter',
+      'Add tags to talent pool profiles with a dedicated column and stricter all-tags filtering',
+      '"Talent Pool" badge on application cards; Affinda ranking removed'
+    ],
+    audience: 'Recruiters managing a talent pool who need reliable search and tagging.',
+    loomUrl: 'https://www.loom.com/share/a0c8a12e1e0e4d458427118a51d1b122'
+  },
+  'heroforce-nz-self-serve-onboarding': {
+    title: 'HeroForce NZ Self-Serve Onboarding',
+    tag: '👔 HR', tagClass: 'tag-hr',
+    date: '18 May 2026', plan: 'HeroForce', region: 'NZ New Zealand', users: 'NZ HeroForce Clients',
+    problem: 'NZ employers could not add HeroForce Local employees without manual ops involvement.',
+    features: [
+      'Self-serve Add HeroForce EOR Employee flow with HeroForce Local or Global and FT/PT/Casual classification',
+      'Fully localised for NZ — NZD salary, NZ regions, right-to-work options, Holidays Act leave, KiwiSaver auto-enrolment',
+      'One-time expert review for first-time clients; all future hires self-serve'
+    ],
+    audience: 'NZ HeroForce clients onboarding local employees for the first time.',
+    loomUrl: 'https://www.loom.com/share/5073895441664f60bbfa62241bcf1c05'
+  },
+  'heroforce-roster-shift-costs': {
+    title: 'HeroForce Roster & Timesheet Shift Costs',
+    tag: '🕐 Time & Attendance', tagClass: 'tag-time',
+    date: '15 May 2026', plan: 'HeroForce', region: '🌐 Global', users: 'Managers',
+    problem: 'HeroForce shifts showed no cost because the system queried the host org\'s payroll instead of the HeroForce/PEO org\'s payroll, making HeroForce employees invisible in labour planning.',
+    features: [
+      'Roster shift cost calculations routed to the correct payroll entity, including the team budget total',
+      'Timesheet breakdown screen now shows HeroForce payroll costs',
+      'Disclosure label clarifies "Payroll cost only. HeroForce service fees are not included."'
+    ],
+    audience: 'HeroForce clients and finance teams needing accurate labour cost visibility.',
+    loomUrl: 'https://www.loom.com/share/9a19dd9ed56e4ce69bfa9b2554c3bfeb'
+  },
+  'workflow-leave-balance-conditions': {
+    title: 'Negative Leave Balance Conditions in Workflows',
+    tag: '⚡ Automations', tagClass: 'tag-automation',
+    date: '26 May 2026', plan: 'Workflows', region: '🌐 Global', users: 'HR Managers · Leave Approvers',
+    problem: 'HR managers had to manually review overdrawn leave requests, creating approval bottlenecks.',
+    features: [
+      'Current and projected leave balance conditions evaluated at submission',
+      'Quick-setup templates to notify, decline, or escalate when a projected balance falls below zero',
+      'Dynamic notification fields and configurable thresholds; untracked categories bypass safely'
+    ],
+    audience: 'HR managers and leave approvers automating leave policy enforcement.',
+    loomUrl: 'https://www.loom.com/share/4988ab440b054cb5938de82f1f47611d'
+  },
+  'smarter-leave-auto-approvals': {
+    title: 'Smarter Leave Auto-Approvals',
+    tag: '👔 HR', tagClass: 'tag-hr',
+    date: '26 May 2026', plan: 'Public — all orgs', region: '🌐 Global', users: 'HR Admins',
+    problem: 'Existing auto-approval workflows could not handle team coverage thresholds and probation status exclusions.',
+    features: [
+      'New conditions for team coverage thresholds and probation status added inside existing workflow rules',
+      'No separate settings area — admins extend the workflows they already have',
+      'Conditions take effect on new leave requests after the workflow is published'
+    ],
+    audience: 'Organisations wanting smarter, condition-based leave auto-approvals.',
+    loomUrl: 'https://www.loom.com/share/384ce0cc001146a9ad6a4f0f26129eee'
+  },
+  'termination-report-contractors': {
+    title: 'Contractors in the Termination Report',
+    tag: '👔 HR', tagClass: 'tag-hr',
+    date: '20 May 2026', plan: 'All organisations', region: '🌐 Global', users: 'HR Admins',
+    problem: 'Contractors were not supported in the Termination Report.',
+    features: [
+      'New "Personnel Type" filter to switch between Employees, Volunteers or both',
+      'Supports the "contractors as first-class citizens" alignment with employees'
+    ],
+    audience: 'Organisations wanting contractor coverage in termination reporting.'
+  },
+  'nz-payroll-piece-rate-minimum-wage': {
+    title: 'Piece-Rate vs Minimum Wage Compliance (NZ)',
+    tag: '💰 Payroll', tagClass: 'tag-payroll',
+    date: '13 May 2026', plan: 'NZ Payroll', region: 'NZ New Zealand', users: 'Payroll Admins',
+    problem: 'NZ law requires piece-rate workers to be paid at least the minimum wage for every hour worked, which had to be checked manually.',
+    features: [
+      'For each day in a pay run, earnings are calculated under both time-rate and piece-rate methods',
+      'The higher of the two is paid automatically',
+      'Automates minimum-wage compliance for piece-rate workers'
+    ],
+    audience: 'NZ payroll admins managing piece-rate workers.'
+  },
+  'security-goals-okrs-permissions': {
+    title: 'Goals & OKRs Permission Enforcement',
+    tag: '🔒 Security', tagClass: 'tag-security',
+    date: '22 May 2026', plan: 'All plans', region: '🌐 Global', users: 'HR Admins · Employees',
+    problem: 'Goal creation bypassed permission groups and the UI showed edit/delete options to unauthorised employees.',
+    features: [
+      'Gated goal creation with explicit Modify and Delete permission checks for Company and Group goals',
+      'UI controls realigned — no misleading "Add Goal" or edit/delete menus for unauthorised users',
+      'Dynamic goal type dropdown and default view-only access for all employees'
+    ],
+    audience: 'Organisations needing correct permission enforcement around goals.'
+  },
+  'heroforce-roi-full-hiring-journey': {
+    title: 'HeroForce Local ROI Calculators — Full Hiring Journey',
+    tag: '👔 HR', tagClass: 'tag-hr',
+    date: '22 May 2026', plan: 'HeroForce', region: '🇦🇺 Australia', users: 'Admins · Owners · Managers',
+    problem: 'The HeroForce ROI calculator only appeared on the Pay Details step, missing other high-intent moments.',
+    features: [
+      'ROI Calculator now appears during onboarding (Employment Details, Pay Details) and recruitment (Create a Job, ATS Candidate List, End of Hiring)',
+      'Widget and modal redesigned to align with the Hero design system',
+      'Gating is domestic-only — AU org plus AU job location'
+    ],
+    audience: 'AU admins encountering the HeroForce cost case at every high-intent hiring moment.',
+    loomUrl: 'https://www.loom.com/share/99eadd2061554cacb93d332e3381d7ac'
+  },
+  'expense-management-reporting-employees-scope': {
+    title: 'Reporting Employees Scope for Expense Permissions',
+    tag: '👔 HR', tagClass: 'tag-hr',
+    date: '22 May 2026', plan: 'All plans', region: '🌐 Global', users: 'HR Admins · Managers',
+    problem: 'Managers without a CSS Expense Management permission could only see expenses for direct reports, with no way to extend to indirect reports.',
+    features: [
+      'Scope a manager\'s Expense Management permission to their full reporting tree (direct and indirect)',
+      'Approve/reject capability scoped to the reporting line',
+      'Explicit, visible admin control over who has access and at what level'
+    ],
+    audience: 'People managers overseeing team expenses across a full reporting tree.'
+  },
+  'heroforce-custom-forms': {
+    title: 'HeroForce Custom Forms',
+    tag: '👔 HR', tagClass: 'tag-hr',
+    date: '27 May 2026', plan: 'HeroForce', region: '🌐 Global', users: 'HeroForce Clients · PEO Team',
+    problem: 'HeroForce host employers had to submit employment change requests via Zendesk, with requests easily lost or re-entered manually.',
+    features: [
+      'Submit employment change requests (promotions, salary, role updates) directly inside Employment Hero',
+      'Three-step structured form ensuring complete data every time',
+      'Requests appear in the HeroForce Portal; status tracked in the employee\'s Forms tab'
+    ],
+    audience: 'HeroForce clients and the PEO team replacing the Zendesk change-request process.'
+  },
+  'jobs-unified-signup-auth': {
+    title: 'Unified Authentication for Job Seekers',
+    tag: '🔒 Security', tagClass: 'tag-security',
+    date: '28 May 2026', plan: 'Job seekers', region: '🌐 Global', users: 'Job Seekers',
+    problem: 'Job seekers signed in via magic links, inconsistent with the email/password pattern used across EH and blocking advanced security features.',
+    features: [
+      'Migrate magic-link job seekers to standard email and password authentication',
+      'Password prompt after login, skippable up to 3 times before becoming mandatory',
+      'Unlocks account settings including MFA and passkeys, with zero journey disruption'
+    ],
+    audience: 'Existing job seekers currently using email magic-link sign-in.',
+    loomUrl: 'https://www.loom.com/share/6fbdf59ccdcd4218b4bc8f820c566123'
+  },
+  'pcc-pay-conditions-comparison': {
+    title: 'Pay Conditions Comparison (PCC)',
+    tag: '💰 Payroll', tagClass: 'tag-payroll',
+    date: '28 May 2026', plan: 'AU PY users', region: '🇦🇺 Australia', users: 'Payroll Admins',
+    problem: 'Reconciling whether salaried employees\' pay covers what they would have earned under hourly award rates was complex and time-consuming.',
+    features: [
+      'Set up and manage employee PCC records linking salaried employees to their comparative award structure',
+      'Automatic back-end calculations comparing actual gross earnings to award-based costings, including retrospectively',
+      'Generate a PCC report any time, with negative variances highlighted and a detailed Excel export'
+    ],
+    audience: 'AU payroll users with employees on annualised wage arrangements under modern awards.',
+    loomUrl: 'https://www.loom.com/share/1d2f34f3c14843bb84d50a6043d49726'
+  },
+  'payroll-tags-award-redesign': {
+    title: 'Greater Award Transparency with Tags',
+    tag: '💰 Payroll', tagClass: 'tag-payroll',
+    date: '28 May 2026', plan: 'AU PY (Award users)', region: '🇦🇺 Australia', users: 'Payroll Admins',
+    problem: 'Award users had no clarity distinguishing business tags from award tags in settings and employee profiles.',
+    features: [
+      'Filter the Tags list by Award in Business Settings, defaulting to "Your tags"',
+      'Grouped tag picker on Employee Details under "Your tags" and per-award headers',
+      'Case-insensitive tag matching so pay rules apply regardless of capitalisation'
+    ],
+    audience: 'AU payroll users with one or more Awards installed.',
+    loomUrl: 'https://www.loom.com/share/a02ffa609f8c46c2a0014eea7483e0ee'
+  },
+  'openapi-forms-responses-assignments': {
+    title: 'OpenAPI Forms — Responses & Assignments',
+    tag: '🔒 Security', tagClass: 'tag-security',
+    date: '27 May 2026', plan: 'OpenAPI users', region: '🌐 Global', users: 'Integration Developers',
+    problem: 'Customers had no programmatic way to see a member\'s form responses or a form\'s assignments.',
+    features: [
+      'GET Member Form Responses — paginated list of a member\'s responses',
+      'GET Form Assignments — which members were assigned a specific form'
+    ],
+    audience: 'Integration engineers pulling forms responses and assignments via API.'
+  },
+  'recruitment-bulk-cv-upload-talent-pool': {
+    title: 'Bulk CV Upload up to 25 (Talent Pool)',
+    tag: '🎯 Recruitment', tagClass: 'tag-recruitment',
+    date: '27 May 2026', plan: 'All users', region: '🌐 Global', users: 'Recruiters',
+    problem: 'Bulk CV upload was limited and not available in the Talent Pool.',
+    features: [
+      'Bulk CV upload of up to 25 CVs extended to the Talent Pool',
+      'Increases ATS adoption for mid-market clients',
+      'Phase 3 (up to 1000 CVs) planned next'
+    ],
+    audience: 'Recruiters who need to add candidates to the Talent Pool in bulk.',
+    loomUrl: 'https://www.loom.com/share/fad437e4342d4decade3a6490c7ac69f'
+  },
+  'performance-recurring-review-cycles': {
+    title: 'Performance Reviews — Recurring Review Cycles',
+    tag: '📈 Performance', tagClass: 'tag-performance',
+    date: '27 May 2026', plan: 'Premium · Platinum · Plus · Unlimited · Engage · Elite', region: '🌐 Global', users: 'HR Admins',
+    problem: 'HR admins had to manually remember to kick off each new review cycle, risking delayed feedback and lost trust.',
+    features: [
+      'Mark a review cycle as recurring at creation and choose how often it repeats',
+      'Participants and template changes carry over to future cycles automatically',
+      'Status badges (Scheduled, Current, Recurring) and the ability to stop the cycle any time'
+    ],
+    audience: 'HR admins running quarterly, half-yearly or annual review cycles.',
+    loomUrl: 'https://www.loom.com/share/3337dbfdc7034d5c8b7cfef3f4518497'
+  },
+  'roster-timesheets-qol-may26': {
+    title: 'Roster & Timesheet Quality-of-Life Improvements',
+    tag: '🕐 Time & Attendance', tagClass: 'tag-time',
+    date: '27 May 2026', plan: 'Advanced rostering & timesheets', region: '🌐 Global', users: 'Managers',
+    problem: 'Managing shifts and timesheets involved losing key information and actions when scrolling, and no prioritisation of certified employees.',
+    features: [
+      'Sticky headers and action buttons remain visible while scrolling',
+      'Employees with required certifications appear first when filling certified shifts'
+    ],
+    audience: 'Managers using advanced rostering and timesheets.'
+  },
+  'tasks-milestones-email-editor': {
+    title: 'Customisable Email Editor for Tasks & Milestones',
+    tag: '👔 HR', tagClass: 'tag-hr',
+    date: '27 May 2026', plan: 'Premium · Platinum · Unlimited · Engage · Elite', region: '🌐 Global', users: 'HR Admins',
+    problem: 'Users couldn\'t edit or customise the Tasks and Milestone email templates.',
+    features: [
+      'Email editor interface specifically for Tasks and Milestone emails',
+      'Modify text, structure and formatting within the templates',
+      'Existing if-else conditional blocks and for-each loops preserved and functional'
+    ],
+    audience: 'Organisations wanting to tailor task and milestone notifications.',
+    loomUrl: 'https://www.loom.com/share/c4ad7898ca07496bae453a6a0dcc5288'
+  },
+  'openapi-leave-balance': {
+    title: 'Leave Balance API',
+    tag: '🔒 Security', tagClass: 'tag-security',
+    date: '27 May 2026', plan: 'OpenAPI · HR Standalone · AIO', region: '🌐 Global', users: 'Integration Developers',
+    problem: 'There was no programmatic access to real-time leave balances, forcing manual, error-prone reconciliation across systems.',
+    features: [
+      'Bi-directional integration — GET real-time balances and PUT accrued updates from external payroll engines',
+      'Smart pagination, granular "Leave balances" scope, and robust authorisation',
+      'Immutable audit log on every update; HR+PY integrated orgs intentionally not supported'
+    ],
+    audience: 'OpenAPI users and HR standalone / AIO plans syncing leave balances with external systems.'
+  },
+  'openapi-forms-crud-endpoints': {
+    title: 'OpenAPI Forms — Template CRUD Endpoints',
+    tag: '🔒 Security', tagClass: 'tag-security',
+    date: '27 May 2026', plan: 'OpenAPI users', region: '🌐 Global', users: 'Integration Developers',
+    problem: 'Form template data was locked inside Employment Hero with no way to create, update or remove reusable structures via API.',
+    features: [
+      'List, Get, Create, Update and Delete form templates programmatically',
+      'Supports conditional questions, submission policies and employee file view policies',
+      'Keeps template libraries in sync across multi-app stacks'
+    ],
+    audience: 'Integration engineers maintaining form templates at scale via API.'
+  },
+  'openapi-forms-categories': {
+    title: 'OpenAPI Forms — Categories',
+    tag: '🔒 Security', tagClass: 'tag-security',
+    date: '4 June 2026', plan: 'OpenAPI users', region: '🌐 Global', users: 'Integration Developers',
+    problem: 'There was no programmatic way to manage form categories outside the platform.',
+    features: [
+      'List Form Categories — all system and custom categories',
+      'Create and Rename custom categories (system categories cannot be renamed)',
+      'Delete a custom category permanently'
+    ],
+    audience: 'Integration engineers managing form categories via API.'
+  },
+  'roster-create-leave-from-shift': {
+    title: 'Create Leave from a Shift',
+    tag: '🕐 Time & Attendance', tagClass: 'tag-time',
+    date: '26 May 2026', plan: 'Rostering', region: '🌐 Global', users: 'Managers',
+    problem: 'Recording an absence meant jumping between the leave section and the roster — slow and error-prone, especially with multiple absences.',
+    features: [
+      'Create leave directly from the roster via a "Create leave" button or by dragging the shift onto the unavailable row',
+      'Leave form pre-filled with employee, date and duration; recorded as approved immediately',
+      'Employee auto-removed from the shift, which stays as an open shift for reassignment'
+    ],
+    audience: 'Managers handling sick calls and no-shows directly from the roster.',
+    loomUrl: 'https://www.loom.com/share/e1b6925f47604c88b69623f1995bd6f1'
+  },
+  'chat-accessibility-notifications': {
+    title: 'Chat — Accessibility & Notification Enhancements',
+    tag: '📈 Performance', tagClass: 'tag-performance',
+    date: '26 May 2026', plan: 'Employment Unlimited + Chat add-on', region: '🌐 Global', users: 'Employees',
+    problem: 'Chat was hard to discover and notifications didn\'t respect employees\' off-schedule boundaries.',
+    features: [
+      'Connect module now also housed under the Engagement menu on web',
+      'On-screen alert when messaging a colleague outside their notification schedule',
+      'Single catch-up push notification when an employee\'s schedule resumes'
+    ],
+    audience: 'Employment Unlimited customers with the Chat add-on.'
+  },
+  'recruitment-job-match-popover': {
+    title: 'Job Match Preview Popover',
+    tag: '🎯 Recruitment', tagClass: 'tag-recruitment',
+    date: '25 May 2026', plan: 'Find Talent users', region: '🌐 Global', users: 'Recruiters · Hiring Managers',
+    problem: 'The matches count on the Jobs table told employers candidates existed but gave no insight into who they were.',
+    features: [
+      'Hover popover on the "New matches" badge previewing up to 3 matching candidates',
+      'Shows name, current role, location and years of experience; click to open the full profile',
+      '"View all matches" link opens Find Talent with the job pre-selected'
+    ],
+    audience: 'Recruiters and hiring managers wanting a quick preview of matched candidates.',
+    loomUrl: 'https://www.loom.com/share/6c63d5e5a28342c5b58c43db585b7084'
+  },
+  'security-asset-register-bulk-assignment': {
+    title: 'Asset Register — Bulk Assignment',
+    tag: '🔒 Security', tagClass: 'tag-security',
+    date: '4 June 2026', plan: 'Asset Register permissions', region: '🌐 Global', users: 'HR Admins',
+    problem: 'Bulk operations supported reassignment of already-assigned assets, but not assignment of unassigned ones.',
+    features: [
+      'New bulk operation for assigning unassigned assets',
+      'Downloadable templates per operation type',
+      'Multiple operations supported in the same file by specifying the operation per row'
+    ],
+    audience: 'HR users with Asset Register permissions managing assets in bulk.'
+  },
+  'contractor-uploaded-documents-sharing': {
+    title: 'Contractor Uploaded Documents — Sharing Permissions',
+    tag: '👔 HR', tagClass: 'tag-hr',
+    date: '4 June 2026', plan: 'All organisations', region: '🌐 Global', users: 'HR Admins',
+    problem: 'Uploaded documents for contractors didn\'t match the employee file experience for sharing and tagging.',
+    features: [
+      'Upload a document to a contractor\'s profile and share with Admins, the Contractor, Direct or Indirect Manager',
+      'Add tags to contractor documents for reporting',
+      'Reporting-line access supported (non-reporting-line access not supported for contractors)'
+    ],
+    audience: 'Organisations managing contractor documents with employee-file parity.'
+  },
+  'payroll-risk-scoring-sensitive-actions': {
+    title: 'Organisation-Level Threat Assessment (Risk Scoring)',
+    tag: '🔒 Security', tagClass: 'tag-security',
+    date: '2 June 2026', plan: 'All Payroll users', region: '🌐 Global', users: 'Payroll Users',
+    problem: 'A compromised admin account could operate within legitimate system functionality, making malicious activity hard to detect in audit logs.',
+    features: [
+      'Sensitive payroll actions integrated with the Risk Scoring Engine in monitoring mode',
+      'Covers detailed activity reports, bulk contractor import, tax declaration, payslip and employee detail reports',
+      'Risk scores logged in the Risk Analysis Monitoring Dashboard to calibrate a reliable scoring system'
+    ],
+    audience: 'All payroll users, with risk reviewed by the security team.'
+  },
+  'roster-budget-csv-export': {
+    title: 'Roster Budget Overview CSV Export',
+    tag: '🕐 Time & Attendance', tagClass: 'tag-time',
+    date: '10 June 2026', plan: 'Work sites & position rostering', region: '🌐 Global', users: 'Managers',
+    problem: 'Managers had to manually transcribe budget data from the Budget Overview page to analyse or share it.',
+    features: [
+      'Download roster budget data directly from the Budget Overview page',
+      'Identify where work sites are over or under budget; export all sites in one file',
+      'Share with stakeholders or import into reporting tools without reformatting'
+    ],
+    audience: 'Managers using work sites and position rostering who report on budgets.',
+    loomUrl: 'https://www.loom.com/share/fa58bf2a16ca48f2bdf74a18256e5fa1'
+  },
+  'eh-work-ui-consistency': {
+    title: 'EH Work — UI Pattern Consistency',
+    tag: '👔 HR', tagClass: 'tag-hr',
+    date: '25 May 2026', plan: 'All EH Work users', region: '🌐 Global', users: 'EH Work App Users',
+    problem: 'UI patterns across EH Work were inconsistent, making the app feel less cohesive.',
+    features: [
+      'Segmented Control, Tabs, Filters, Content Navigator, Empty State and Search Tool now use Hero Design components',
+      'Card sizing and padding aligned to EH Work layout standards; global colour update and new top-nav tabs',
+      'Phased rollout across Rosters, Leave, Forms, Company Feed, Goals, Learning and more'
+    ],
+    audience: 'All EH Work users — UI only, no functionality changes.',
+    loomUrl: 'https://www.loom.com/share/bf7326e7c02c416db6c127b46c746145'
+  },
+  'time-picker-v2': {
+    title: 'New Hero Design Time Picker (TimePickerV2)',
+    tag: '🕐 Time & Attendance', tagClass: 'tag-time',
+    date: '1 June 2026', plan: 'T&A in HR Platform', region: '🌐 Global', users: 'Admins · Managers · Employees',
+    problem: 'The multi-column hour/minute/period time picker was slow when filling out rosters and timesheets.',
+    features: [
+      'Single scrollable dropdown of time options replacing separate columns',
+      'Smart shorthand typing (930 → 9:30 AM, 2030 → 8:30 PM) and real-time filtering',
+      'Full keyboard navigation; single click highlights the whole field for fast replacement'
+    ],
+    audience: 'Admins, managers and employees entering times in rosters and timesheets.',
+    loomUrl: 'https://www.loom.com/share/59a4037920c0462582b2f574d57fe609'
+  },
+  'recruitment-reference-check-improvements': {
+    title: 'Recruitment Reference Check Improvements',
+    tag: '🎯 Recruitment', tagClass: 'tag-recruitment',
+    date: '4 June 2026', plan: 'Recruitment users', region: '🌐 Global', users: 'Recruiters',
+    problem: 'Referees could only be added by candidates, reference requests couldn\'t be cancelled, and notes lacked hyperlinks.',
+    features: [
+      'Recruiters can manually add referees, tagged as "Manual entry"',
+      'Cancel outstanding reference requests, auto-sending a professional cancellation email',
+      'Hyperlinks supported in candidate notes; no sign-in required for candidates or referrers'
+    ],
+    audience: 'Recruiters and hiring managers running reference checks.',
+    loomUrl: 'https://www.loom.com/share/63271216bd8e4b369dee723ced848fbe'
+  },
+  'performance-employee-file-development-tabs': {
+    title: 'Employee File — Development: 1:1s & Learning Tabs',
+    tag: '📈 Performance', tagClass: 'tag-performance',
+    date: '5 June 2026', plan: 'All plans', region: '🌐 Global', users: 'People Managers',
+    problem: 'Managers had to jump between modules to see a report\'s 1:1 and learning history.',
+    features: [
+      'New Development section in the Employee File with 1:1s and Learning tabs',
+      '1:1s tab shows a consolidated view of mutual 1:1 meetings',
+      'Learning tab shows assigned courses, status, due date and completion date'
+    ],
+    audience: 'People managers wanting a centralised view of their team\'s development.'
+  },
+  'performance-compensation-award-employees': {
+    title: 'Compensation Management — Improved Award-Based Employee Handling',
+    tag: '📈 Performance', tagClass: 'tag-performance',
+    date: '5 June 2026', plan: 'Premium · Platinum · Plus · Unlimited · Engage · Elite', region: '🌐 Global', users: 'HR Admins',
+    problem: 'Award-governed employees could silently miss increases or have award and classification details wiped after a cycle, with no warning.',
+    features: [
+      'Award-governed employees auto-flagged ineligible (kept in the cycle for visibility, no increase)',
+      'New "Review alerts" step consolidating ineligible employees, recent change alerts and linked classifications',
+      'Award and classification details preserved after a cycle ends'
+    ],
+    audience: 'HR admins running compensation cycles that include award-based employees.',
+    loomUrl: 'https://www.loom.com/share/fd264d35a474438492ee2e21dc590776'
+  },
+  'forms-daily-summary-notifications': {
+    title: 'Custom Form Notifications — Daily Summary',
+    tag: '⚡ Automations', tagClass: 'tag-automation',
+    date: '5 June 2026', plan: 'Global forms users', region: '🌐 Global', users: 'Forms Admins',
+    problem: 'High-volume forms generated many individual notifications, creating inbox fatigue.',
+    features: [
+      'New "Notify daily summary" option alongside existing notification settings',
+      'A single daily digest email summarising all submissions that day, grouped by form',
+      'Aggregates across all subscribed forms; defaults to unchecked for existing forms'
+    ],
+    audience: 'Admins managing high-volume forms who want a low-noise daily digest.',
+    loomUrl: 'https://www.loom.com/share/095e84793a11411ebb4b31f8d817dbd4'
+  },
+  'ai-insights-reports': {
+    title: 'AI Insights in Reports',
+    tag: '🤖 Hero AI', tagClass: 'tag-heroai',
+    date: '29 May 2026', plan: 'All plans', region: '🌐 Global', users: 'HR Admins · Managers',
+    problem: 'Standard reports presented raw charts and tables with zero analysis, forcing HR teams to manually export and stitch data.',
+    features: [
+      'Collapsible AI Insights panel above report charts with 2–4 actionable insights',
+      'Live across all 12 standard report groups (Headcount, Turnover, Compliance, Time, Performance, Payroll, WGEA and more)',
+      'Persona-aware insights, outdated-filter indicators, a regenerate button and TTL caching'
+    ],
+    audience: 'HR admins and managers wanting active decision support from reports.',
+    loomUrl: 'https://www.loom.com/share/066c75e10f4649d7a9f83db7816544fb'
+  },
+  'payroll-expiring-self-setup-links': {
+    title: 'Expiring Payroll Self-Setup Links',
+    tag: '🔒 Security', tagClass: 'tag-security',
+    date: '4 June 2026', plan: 'Payroll orgs — all regions', region: '🌐 Global', users: 'Payroll Admins',
+    problem: 'Payroll self-setup invitation links didn\'t expire, leaving new hires exposed to bank-detail tampering via compromised or shared emails.',
+    features: [
+      'Self-setup invitation links now expire 72 hours after being sent',
+      'Employees see a prompt to request a new link if it expires',
+      'Admins can instantly trigger a fresh, secure link from the dashboard'
+    ],
+    audience: 'Payroll organisations across all regions tightening onboarding security.'
+  },
+  'hr-certification-status-optional': {
+    title: 'Certification Status — Optional for Optional Certifications',
+    tag: '👔 HR', tagClass: 'tag-hr',
+    date: '5 June 2026', plan: 'All plans', region: '🌐 Global', users: 'HR Admins · Employees',
+    problem: 'Optional certifications shared the "Outstanding" label with mandatory ones, making it look like employees had an action when they didn\'t.',
+    features: [
+      'Uncompleted optional certs now show "Optional"; mandatory stays "Outstanding"',
+      'Compliance report treats "Optional" as a distinct, sortable, filterable status',
+      'Dashboard outstanding count covers mandatory certs only; Remind hidden on optional rows'
+    ],
+    audience: 'Organisations tracking certifications who want clearer compliance status.',
+    loomUrl: 'https://www.loom.com/share/c0a09da623684ce183698b24218c676b'
+  },
+  'heroforce-peo-hr-document-visibility': {
+    title: 'HeroForce — PEO Employee HR Document Visibility',
+    tag: '👔 HR', tagClass: 'tag-hr',
+    date: '22 May 2026', plan: 'HeroForce', region: '🇦🇺 Australia', users: 'HeroForce Clients · Employees',
+    problem: 'PEO employees couldn\'t reliably reach documents awaiting their attention before their account was fully set up.',
+    features: [
+      'PEO employees directed to their host organisation and shown documents awaiting attention, even before full setup',
+      'Notification email links open directly to the document in the correct host org',
+      'Host org admins and managers can view (but not edit or delete) PEO employee documents'
+    ],
+    audience: 'HeroForce clients, ops teams and employees onboarding AU Local hires.',
+    loomUrl: 'https://www.loom.com/share/facc3c0c179e4938b0196768b752327b'
+  },
+  'heroforce-employment-agreement-signatory-flow': {
+    title: 'HeroForce — Employment Agreement Signatory Flow',
+    tag: '🚀 Onboarding', tagClass: 'tag-onboarding',
+    date: '22 May 2026', plan: 'HeroForce', region: '🇦🇺 Australia', users: 'HeroForce Clients · Employees',
+    problem: 'Employment agreements were prepared manually after proposal acceptance, adding days of delay, with no client review and an external signing tool requiring an account.',
+    features: [
+      'Agreement generated automatically as soon as the client accepts the proposal',
+      'Client reviews and approves the draft by typing their name before it goes to the employee',
+      'Employee signs from any device via a secure link — no account or login required; onboarding starts automatically'
+    ],
+    audience: 'HeroForce clients and employees onboarding AU Local hires.',
+    loomUrl: 'https://www.loom.com/share/038dce49af604055bd50cd7cb65183d4'
+  },
+  'payroll-saml-sso': {
+    title: 'SAML SSO on Payroll',
+    tag: '🔒 Security', tagClass: 'tag-security',
+    date: '1 June 2026', plan: 'Payroll users', region: '🌐 Global', users: 'Payroll Users',
+    problem: 'Businesses on Payroll had no SAML SSO option for unified, secure sign-in.',
+    features: [
+      'Set up SAML SSO with Okta, Microsoft Entra or Google Workspace via the Security Dashboard',
+      'Dual certificate support and an emergency login path to prevent lockouts on certificate expiry',
+      'Email notifications on SSO changes; 2FA still required even when logging in with SSO'
+    ],
+    audience: 'Payroll users on EH/EI/Keypay brands; partner brands can opt in.'
+  },
+  'chat-private-channels': {
+    title: 'Chat — Private Channels',
+    tag: '📈 Performance', tagClass: 'tag-performance',
+    date: '1 June 2026', plan: 'Employment Unlimited + Chat add-on', region: '🌐 Global', users: 'Employees · HR Admins',
+    problem: 'Connect only offered direct messages and group chats, with no named, persistent spaces for structured team communication.',
+    features: [
+      'Dedicated Channels section in Connect on web and mobile with full feature parity (threads, replies, attachments, reactions, @mentions)',
+      'Admin-only channel creation; any employee can be promoted to Channel Admin',
+      'Invite-only access with in-panel member management'
+    ],
+    audience: 'Employment Unlimited customers with the Chat add-on.'
+  },
+  'performance-reviews-mobile': {
+    title: 'Performance Reviews on Mobile',
+    tag: '📈 Performance', tagClass: 'tag-performance',
+    date: '1 June 2026', plan: 'Premium · Platinum · Plus · Unlimited · Engage · Elite', region: '🌐 Global', users: 'Employees · Managers',
+    problem: 'Performance reviews could only be completed on a desktop browser, hard for deskless workers and managers on the go.',
+    features: [
+      'Find, complete and submit performance reviews from the EH mobile app',
+      'View assigned reviews with status, answer questions one at a time, and auto-save progress',
+      'Manager view with team tracking, inline responses, unpublish/correct, and progress indicators'
+    ],
+    audience: 'Employees and managers who need to complete reviews away from a desktop.',
+    loomUrl: 'https://www.loom.com/share/e2eeda9a34c5425d9b6a6ee34b175b66'
+  },
+  'timesheets-ftux': {
+    title: 'Timesheets First-Time User Experience (FTUX)',
+    tag: '🕐 Time & Attendance', tagClass: 'tag-time',
+    date: '2 June 2026', plan: 'Advanced & unified timesheets', region: '🌐 Global', users: 'Admins · Owners',
+    problem: 'Timesheet setup was scattered, with employee and org settings spread across pages.',
+    features: [
+      'Guided first-time use experience for timesheet setup',
+      'Centralised list of employees with their timesheet settings for fast bulk updates',
+      'New settings UI separating employee timesheet settings from org settings'
+    ],
+    audience: 'New orgs and orgs with unified timesheets setting up their timesheet configuration.'
+  },
+  'connect-dashboard-widget': {
+    title: 'Connect Dashboard Widget',
+    tag: '📈 Performance', tagClass: 'tag-performance',
+    date: '29 May 2026', plan: 'Employment Unlimited + Chat add-on', region: '🌐 Global', users: 'Employees',
+    problem: 'Users had no immediate signal on the dashboard when chat messages were waiting.',
+    features: [
+      '"Company Feed" widget renamed to "Connect" with a dual-tabbed interface (Company Feed + Chat)',
+      'Chat tab surfaces active conversations and shows an unread message badge count',
+      'Discovery banner for users/orgs new to Chat'
+    ],
+    audience: 'Employment Unlimited customers with the Chat add-on.'
+  },
+  'heroclear-billing': {
+    title: 'HeroClear Billing (KeyPay AU)',
+    tag: '🎁 Benefits', tagClass: 'tag-benefits',
+    date: '21 May 2026', plan: 'KeyPay AU orgs', region: '🇦🇺 Australia', users: 'Payroll Admins',
+    problem: 'HeroClear had no billing in place ahead of the Payday Super mandate requiring super to be paid within 7 business days of each pay run.',
+    features: [
+      'Billing now live at $0.20 per employee per batch each time a super batch is processed',
+      'Early adopters who processed their first batch before April 2026 get 3 months free',
+      'Positions HeroClear to monetise a compliance-critical product ahead of Payday Super'
+    ],
+    audience: 'KeyPay AU organisations using HeroClear for super processing.'
+  },
+  'pay-condition-number-of-days': {
+    title: 'New "Number of Days" Pay Condition',
+    tag: '💰 Payroll', tagClass: 'tag-payroll',
+    date: '3 June 2026', plan: 'Plus · Premium PY', region: '🌐 Global', users: 'Payroll Admins',
+    problem: 'Entitlements triggered by days worked could only be approximated with "number of shifts", which broke when employees worked more than one shift a day.',
+    features: [
+      'Accurately tracks distinct calendar days worked, counting multiple same-day shifts as one day',
+      'Enforce consecutive-day requirements and apply conditional filters on qualifying shifts',
+      'Set the evaluation period to a standard week or the rule set\'s shift period'
+    ],
+    audience: 'Awards enablement teams and businesses using the pay conditions engine, all regions.',
+    loomUrl: 'https://www.loom.com/share/3681b69b93794b4d896e8ea810fdbc0f'
+  },
+  'au-py-multi-period-rule-sets': {
+    title: 'Multi-Period Support for Pay Condition Rule Sets',
+    tag: '💰 Payroll', tagClass: 'tag-payroll',
+    date: '10 June 2026', plan: 'Plus · Premium PY', region: '🇦🇺 Australia', users: 'Payroll Admins',
+    problem: 'Rule sets allowed only one rule set period, forcing users to clone rule sets for each employee group and re-apply award updates manually.',
+    features: [
+      'Add multiple rule set periods to a single pay condition rule set by pinning pay schedules',
+      'System resolves the correct period per employee based on their default pay schedule',
+      'Multi-period configurations preserved when an award update is installed; new periods API array added'
+    ],
+    audience: 'AU payroll users with employees on different pay frequencies; implementations and award enablement teams.',
+    loomUrl: 'https://www.loom.com/share/ac38f86d6ca846038430d3d8087d94f7'
+  },
+  'award-preserve-custom-rule-order': {
+    title: 'Preserve Custom Rule Ordering on Award Updates',
+    tag: '💰 Payroll', tagClass: 'tag-payroll',
+    date: '10 June 2026', plan: 'Plus · Premium PY', region: '🇦🇺 Australia', users: 'Payroll Admins',
+    problem: 'Custom rules moved to unexpected positions whenever an award update added new rules, forcing manual reordering.',
+    features: [
+      'Custom rules stay anchored next to their original standard rule when new rules are added',
+      'If a neighbouring standard rule is removed or renamed, the custom rule attaches to the next surviving rule',
+      'Multiple custom rules in the same gap keep their relative order through updates'
+    ],
+    audience: 'AU Awards users who add custom rules to award rule sets.'
+  },
+  'salary-change-letter-variables': {
+    title: 'Additional Variables for Salary Change Letters',
+    tag: '👔 HR', tagClass: 'tag-hr',
+    date: '3 June 2026', plan: 'All plans', region: '🌐 Global', users: 'HR Admins',
+    problem: 'HR admins had to manually edit salary change letters with the effective date, new rate, hours and super details — slow and error-prone at scale.',
+    features: [
+      'Eight new template variables sourced from the employee\'s scheduled pay change record',
+      'Populate effective date, pay variation amount, next pay category, weekly hours, comments and AU super fields',
+      'Work regardless of how the pay change was created and apply to employees and contractors'
+    ],
+    audience: 'HR admins issuing pay change letters across compensation cycles.',
+    loomUrl: 'https://www.loom.com/share/9737b07040c5409e92b42012322f87ec'
+  },
+  'unified-workforce-volunteers': {
+    title: 'Unified Workforce: Volunteers — Foundation Release',
+    tag: '👔 HR', tagClass: 'tag-hr',
+    date: '9 June 2026', plan: 'All plans (Beta)', region: '🌐 Global', users: 'HR Admins',
+    problem: 'The only way to record volunteers was as $0 employees, creating serious wage misclassification risk.',
+    features: [
+      'Add Volunteers as a recognised worker type via Quick Add, with payroll, bank and tax fields excluded',
+      'Volunteers permanently blocked from payroll sync — they never appear in a pay run',
+      'New unified workforce list and org chart showing Employees, Contractors and Volunteers, filterable by type'
+    ],
+    audience: 'Organisations needing a correct data foundation for volunteers (Beta, all regions).',
+    loomUrl: 'https://www.loom.com/share/67fb3f1f40e74e5a97293ed6a110bf94'
+  },
+  'unified-people-list': {
+    title: 'Unified People List — All Worker Types in One View',
+    tag: '👔 HR', tagClass: 'tag-hr',
+    date: '9 June 2026', plan: 'All plans (Header: Elite+)', region: '🌐 Global', users: 'HR Admins',
+    problem: 'Employees and contractors lived in separate views, making it impossible to see the full workforce in one place; volunteers weren\'t recognised.',
+    features: [
+      '"Employee List" renamed to "People List" across the platform',
+      'New Worker Type column and filters to segment by employee, contractor or volunteer',
+      'Workforce header with real-time totals (HR Elite and Unlimited only), permission-scoped view'
+    ],
+    audience: 'HR admins wanting a single, unified view of their entire workforce.',
+    loomUrl: 'https://www.loom.com/share/809ef5975ded43b68c00d8f4c9b8e545'
+  },
+  'add-worker-classification-wizard': {
+    title: 'Add Worker Button & Classification Wizard',
+    tag: '👔 HR', tagClass: 'tag-hr',
+    date: '9 June 2026', plan: 'All plans', region: '🌐 Global', users: 'HR Admins',
+    problem: 'Separate onboarding entry points for employees and contractors, with no guidance on classification, left admins at risk of misclassifying workers.',
+    features: [
+      '"Add Worker" button opens an Onboard modal with Employee, Contractor, Volunteer and HeroForce tiles',
+      '"Not Sure?" classification wizard recommends the right worker type from a short set of questions',
+      'Permission-gated; Find Talent for recruitment-sourced hires unchanged'
+    ],
+    audience: 'HR admins onboarding any worker type from a single, guided entry point.',
+    loomUrl: 'https://www.loom.com/share/1414d4d4a46b4b78ae8e612a5f34f65f'
+  },
+  'org-chart-all-worker-types': {
+    title: 'Org Chart — All Worker Types Visible',
+    tag: '👔 HR', tagClass: 'tag-hr',
+    date: '9 June 2026', plan: 'All plans', region: '🌐 Global', users: 'HR Admins',
+    problem: 'The org chart only reliably showed employees, leaving contractors and volunteers out and the chart incomplete.',
+    features: [
+      'Employees, contractors and volunteers all appear under their reporting manager',
+      'Worker type visible on each card to remove ambiguity',
+      'Print and export include all worker types with full name and role details'
+    ],
+    audience: 'Organisations wanting a complete picture of their full workforce.',
+    loomUrl: 'https://www.loom.com/share/57147358cb6645df980f617fb79cd816'
+  },
+  'people-list-direct-reports-filter': {
+    title: 'Manager Team View — Direct Reports Filter',
+    tag: '👔 HR', tagClass: 'tag-hr',
+    date: '9 June 2026', plan: 'Unified People List (Beta)', region: '🌐 Global', users: 'Managers · HR Admins',
+    problem: 'Managers couldn\'t easily see their direct reports in the people list without viewing the org chart.',
+    features: [
+      'New filter to view the People List by Direct Reports',
+      'Quickly surface who your direct reports are',
+      'Requires the Unified Total Workforce List (Volunteers & New People List) enabled'
+    ],
+    audience: 'Managers and admins on the new People List who want a fast direct-reports view.'
+  },
+  'contractor-uplift-people-list': {
+    title: 'Contractor Uplift & Move to People List',
+    tag: '👔 HR', tagClass: 'tag-hr',
+    date: '9 June 2026', plan: 'Opt-in Beta', region: '🌐 Global', users: 'HR Admins',
+    problem: 'Contractors lived in a separate location with a profile that didn\'t match the employee and volunteer experience.',
+    features: [
+      'Contractors moved to the new People List with a refreshed profile',
+      'Feature parity maintained with legacy contractors',
+      'Opt-in Beta, open to new organisations created on or after 1 June'
+    ],
+    audience: 'Organisations adopting the unified workforce experience for contractors.'
+  },
+  'volunteers-in-reports': {
+    title: 'Volunteers Included in Reports',
+    tag: '👔 HR', tagClass: 'tag-hr',
+    date: '9 June 2026', plan: 'Opt-in Beta', region: '🌐 Global', users: 'HR Admins',
+    problem: 'New volunteer worker types needed to be supported across reporting.',
+    features: [
+      'Volunteers supported in Headcount, Workforce Snapshot, Tenure, Termination, Turnover, HR Documents, Work Eligibility, Audit Trail, Lateness, Sickness, Policies, Induction and Certification reports',
+      'Assigned Learning and Roster vs Timesheet reports to follow as a fast follow'
+    ],
+    audience: 'Organisations using volunteers who need them reflected in reports.'
+  },
+  'contractor-status-concluded': {
+    title: 'Contractor Status — Concluded & Eligible for Future Contract',
+    tag: '👔 HR', tagClass: 'tag-hr',
+    date: '9 June 2026', plan: 'All plans', region: '🌐 Global', users: 'HR Admins',
+    problem: 'Ended contractor engagements showed "Terminated" — the same label as employees — which was inaccurate for contractor relationships.',
+    features: [
+      '"Terminated" replaced with "Concluded" for contractors across status filters and the profile',
+      '"Eligible for Rehiring" replaced with "Eligible for Future Contract"',
+      'Employee status terminology unchanged; frontend label change only'
+    ],
+    audience: 'Organisations wanting accurate status terminology for contractors.',
+    loomUrl: 'https://www.loom.com/share/156b9d6d3bd347c8984df33d50449198'
+  },
+  'doc-template-headers-footers': {
+    title: 'Headers & Footers for Document Templates',
+    tag: '👔 HR', tagClass: 'tag-hr',
+    date: '11 June 2026', plan: 'All plans', region: '🌐 Global', users: 'HR Admins',
+    problem: 'HR admins had no dedicated place for company branding, having to embed it in the body of each template where it appeared in the wrong position.',
+    features: [
+      'Dedicated header and footer zones in the document template editor',
+      'Both zones support rich formatting, image upload and template variables, repeating on every page',
+      'Existing templates unaffected; header/footer limited to ~4 lines or 1 line plus a logo'
+    ],
+    audience: 'HR admins applying consistent branding across issued documents.',
+    loomUrl: 'https://www.loom.com/share/f1a3dc0ef00c44ea96afd6830591f78f'
+  },
+  'offboarding-checklist-triggers': {
+    title: 'Offboarding Checklist Triggers',
+    tag: '👔 HR', tagClass: 'tag-hr',
+    date: '3 June 2026', plan: 'All organisations', region: '🌐 Global', users: 'HR Admins',
+    problem: 'Offboarding checklist triggers didn\'t behave like onboarding checklists, making the experience inconsistent.',
+    features: [
+      'Reworked offboarding checklist triggers to behave like onboarding',
+      'Updated UI showing which checklists are available, already triggered, or can be triggered again',
+      'Core offboarding functionality unchanged — UX improvement only'
+    ],
+    audience: 'HR admins offboarding employees who want a clearer checklist experience.'
+  },
+  'mm-disciplinary-record-au-nz': {
+    title: 'Extend Employee File Disciplinary Record (AU & NZ)',
+    tag: '📈 Performance', tagClass: 'tag-performance',
+    date: '1 June 2026', plan: 'Mid-market', region: '🌏 AU · NZ', users: 'Admins · Managers · Employees',
+    problem: 'AU and NZ organisations had no way to record disciplinary matters in the employee file using locally aligned terminology and process.',
+    features: [
+      'New "Disciplinary record" tab in the employee file (Performance section) for AU and NZ',
+      'Create, draft and publish records with AU/NZ-specific steps and outcome options',
+      'Employees view their own published records and submit feedback while a matter is open'
+    ],
+    audience: 'AU and NZ mid-market clients managing disciplinary matters in-platform.',
+    loomUrl: 'https://www.loom.com/share/c6124c60ca674d7a97fe3857a465f6fe'
+  },
+  'openapi-worksites-permissions': {
+    title: 'OpenAPI Work Sites — Permissions Alignment',
+    tag: '🔒 Security', tagClass: 'tag-security',
+    date: '1 June 2026', plan: 'OpenAPI users', region: '🌐 Global', users: 'Integration Developers',
+    problem: 'Work Sites endpoints required admin or owner credentials, blocking HR staff with the right in-platform permissions from building integrations.',
+    features: [
+      'API authorisation model for Work Sites aligned with the UI',
+      'HR staff with the right permissions can build work site integrations without admin/owner credentials'
+    ],
+    audience: 'Integration developers building work site integrations on the OpenAPI.'
+  },
+  'security-bad-actor-enforcement': {
+    title: 'Bad Actor Enforcement — Organisation Blocking & Restrictions',
+    tag: '🔒 Security', tagClass: 'tag-security',
+    date: '10 June 2026', plan: 'Internal — InfoSec / SAP', region: '🌐 Global', users: 'InfoSec Operators',
+    problem: 'There was no mechanism to restrict or block organisations identified as malicious or high-risk, allowing abuse of platform infrastructure.',
+    features: [
+      'Block or restrict harmful organisations directly from the admin panel across web and mobile',
+      'OpenAPI and webhook suspension and rich-text link mitigation for restricted orgs',
+      'InfoSec observation pathway with silent monitoring states and review-request workflows'
+    ],
+    audience: 'InfoSec operators and risk reviewers protecting the platform and customer data.'
+  },
+  'security-mfa-risk-scoring': {
+    title: 'Risk Scoring for MFA Changes',
+    tag: '🔒 Security', tagClass: 'tag-security',
+    date: '9 June 2026', plan: 'All users', region: '🌐 Global', users: 'All Users',
+    problem: 'MFA configuration changes weren\'t monitored for suspicious behaviour, letting attackers alter or remove MFA factors without triggering risk signals.',
+    features: [
+      'Risk scoring integrated into core MFA configuration paths under a feature flag',
+      'The service evaluates actor risk in the background before changes are committed',
+      'Results recorded on the risk analysis dashboard to calibrate scores'
+    ],
+    audience: 'All users, with risk monitoring accessed primarily by the security team.'
+  },
+  'position-management': {
+    title: 'Position Management Foundations',
+    tag: '👔 HR', tagClass: 'tag-hr',
+    date: '11 June 2026', plan: 'Closed Beta — all regions', region: '🌐 Global', users: 'HR Admins',
+    problem: 'There was no way to define and manage the positions that exist in an organisation separately from the people who fill them.',
+    features: [
+      'Position Templates capturing the standard details for a role',
+      'Positions created from templates, each with a unique code and automatic Vacant/Filled tracking',
+      'Assign workers to positions, with status updating automatically on assignment or removal'
+    ],
+    audience: 'HR admins (Closed Beta, demo orgs and data only) defining their organisation\'s positions.'
+  },
+  'hr-ato-integration': {
+    title: 'ATO Integration Settings in HR',
+    tag: '🎁 Benefits', tagClass: 'tag-benefits',
+    date: '11 June 2026', plan: 'All plans', region: '🇦🇺 Australia', users: 'Admins · Managers',
+    problem: 'TFN validation and Tax File Number Declarations had to be handled manually or via a separate payroll tool, with stapled super often defaulting incorrectly.',
+    features: [
+      'From 1 July, validate TFNs against ATO records in real time during onboarding',
+      'Lodge the Tax File Number Declaration directly to the ATO from the onboarding flow',
+      'Search for a new hire\'s stapled super fund, powered by EH HR\'s new ATO Digital Service Provider status'
+    ],
+    audience: 'AU admins and managers onboarding new hires ahead of Payday Super.',
+    loomUrl: 'https://www.loom.com/share/ef89949eb60540188cc453202cc98468'
+  },
+  'time-picker-v2-rostering': {
+    title: 'TimePickerV2 across Rostering & Timesheets',
+    tag: '🕐 Time & Attendance', tagClass: 'tag-time',
+    date: '10 June 2026', plan: 'Rostering & Timesheet Management', region: '🌐 Global', users: 'Admins · Managers · Employees',
+    problem: 'The old multi-column time picker was slow for entering times in rosters and timesheets.',
+    features: [
+      'New TimePickerV2 adopted across Rostering and Timesheet Management',
+      'Single scrollable dropdown, smart shorthand typing and real-time filtering',
+      'Full keyboard navigation; single click selects the full field'
+    ],
+    audience: 'Admins, managers and employees using Rostering and Timesheet Management.',
+    loomUrl: 'https://www.loom.com/share/f28b70e5c1994eb0bf2bc6c2d206532a'
+  },
+  'recruitment-pipeline-visibility': {
+    title: 'Pipeline Visibility on the Recruitment Dashboard',
+    tag: '🎯 Recruitment', tagClass: 'tag-recruitment',
+    date: '10 June 2026', plan: 'Recruitment users', region: '🌐 Global', users: 'Recruiters · Hiring Managers',
+    problem: 'The jobs dashboard gave no visibility into how many candidates sat at each step of the pipeline across multiple open roles.',
+    features: [
+      'Jobs dashboard shows the number of candidates in each recruitment pipeline step',
+      'Instant visibility into which jobs need attention',
+      'Lays the foundation for Hero AI recruitment and hiring agent activation points'
+    ],
+    audience: 'Recruiters and hiring managers juggling multiple open roles.',
+    loomUrl: 'https://www.loom.com/share/4df18db8849c48889958f57e55f32a96'
+  },
+  'heroai-company-feed-shoutouts': {
+    title: 'Hero AI — Reading Company Feed Shoutouts',
+    tag: '🤖 Hero AI', tagClass: 'tag-heroai',
+    date: '11 June 2026', plan: 'Premium · Platinum · Plus · Unlimited · Engage · Elite', region: '🌐 Global', users: 'Employees · Managers',
+    problem: 'Finding shoutouts in the Company Feed meant manual scrolling, and important recognition could be missed.',
+    features: [
+      'Hero AI retrieves, filters and summarises shoutouts from the Company Feed',
+      'Answer questions like when you last received a shoutout, who received the most, and common themes',
+      'Recognition and Posts support still to come'
+    ],
+    audience: 'Employees and managers wanting quick answers about recognition in the Company Feed.',
+    loomUrl: 'https://www.loom.com/share/d782bde469c147899e8fe4fee95a0a98'
+  }
+};
+
+/* ────────────────────────────
+   MODAL
+──────────────────────────────*/
+function openModal(id) {
+  const r = releases[id];
+  if (!r) return;
+
+  document.getElementById('modal-title').textContent = r.title;
+  document.getElementById('modal-chips').innerHTML = `
+    <span class="chip chip-date">📅 ${r.date}</span>
+    <span class="chip chip-plan">${r.plan}</span>
+    <span class="chip chip-region">${r.region}</span>
+    <span class="chip chip-user">${r.users}</span>
+  `;
+
+  let body = `
+    <div class="modal-section">
+      <div class="rcard-tag ${r.tagClass}" style="display:inline-flex;margin-bottom:1rem">${r.tag}</div>
+    </div>
+  `;
+
+  if (r.problem) {
+    body += `<div class="modal-section"><h4>What problem does this solve?</h4><p>${r.problem}</p></div>`;
+  }
+  if (r.features && r.features.length) {
+    body += `<div class="modal-section"><h4>What's new</h4><ul>${r.features.map(f=>`<li>${f}</li>`).join('')}</ul></div>`;
+  }
+  if (r.audience) {
+    body += `<div class="modal-divider"></div><div class="modal-section"><h4>Who is this for?</h4><p>${r.audience}</p></div>`;
+  }
+
+  /* Loom embed — only render if a URL is provided in the data object */
+  if (r.loomUrl) {
+    body += `
+      <div class="modal-divider"></div>
+      <div class="modal-section">
+        <h4>Walkthrough</h4>
+        <div class="loom-embed"><iframe src="${r.loomUrl.replace('/share/', '/embed/')}?hide_owner=true&hide_share=true&hideEmbedTopBar=true" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+        ${r.loomLabel ? `<div class="loom-caption">${r.loomLabel}</div>` : ''}
+      </div>
+    `;
+  }
+
+  /* Screenshot — only render if a URL is provided */
+  if (r.screenshotUrl) {
+    body += `
+      <div class="modal-divider"></div>
+      <div class="modal-section">
+        <h4>Screenshot</h4>
+        <div class="screenshot-wrap">
+          <img src="${r.screenshotUrl}" alt="${r.screenshotAlt || r.title}" />
+          ${r.screenshotCaption ? `<div class="screenshot-caption">${r.screenshotCaption}</div>` : ''}
+        </div>
+      </div>
+    `;
+  }
+
+  document.getElementById('modal-body').innerHTML = body;
+  document.getElementById('modal-bg').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modal-bg').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function handleBgClick(e) {
+  if (e.target === document.getElementById('modal-bg')) closeModal();
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+/* ────────────────────────────
+   TAB FILTERING
+──────────────────────────────*/
+let activeTab = 'all';
+let activeSub = null;
+
+const subTabMap = { heroai: 'sub-heroai', hr: 'sub-hr', payroll: 'sub-payroll', recruitment: 'sub-recruitment', performance: 'sub-performance', security: 'sub-security' };
+const tabLabels = {
+  all: 'All releases', hr: 'Core HR', payroll: 'Payroll',
+  recruitment: 'Recruitment', security: 'Security', automation: 'Automations',
+  time: 'Time & Attendance', benefits: 'Benefits & Perks', learning: 'Learning', onboarding: 'Digital Onboarding'
+};
+
+function switchTab(btn) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  activeTab = btn.dataset.tab;
+  activeSub = null;
+
+  // Hide all subtab rows, reset their active state
+  document.querySelectorAll('.subtabs-row').forEach(r => {
+    r.classList.remove('show');
+    r.querySelectorAll('.subtab').forEach((s,i) => { if(i===0) s.classList.add('active'); else s.classList.remove('active'); });
+  });
+  // Show relevant subtab row
+  const subId = subTabMap[activeTab];
+  if (subId) document.getElementById(subId).classList.add('show');
+
+  applyFilter();
+  syncSidebarActive(activeTab);
+}
+
+function switchSub(btn, parentTab) {
+  const row = btn.closest('.subtabs-row');
+  row.querySelectorAll('.subtab').forEach(s => s.classList.remove('active'));
+  btn.classList.add('active');
+  activeSub = btn.dataset.sub;
+  applyFilter();
+}
+
+function applyFilter() {
+  const cards = document.querySelectorAll('.rcard');
+  let visible = 0;
+
+  cards.forEach(card => {
+    const cats = (card.dataset.cats || '').split(' ');
+    let show = false;
+
+    if (activeTab === 'all') {
+      show = true;
+    } else if (activeSub && activeSub !== activeTab) {
+      show = cats.includes(activeSub);
+    } else {
+      show = cats.includes(activeTab);
+    }
+
+    card.classList.toggle('hidden', !show);
+    if (show) visible++;
+  });
+
+  const label = activeSub && activeSub !== activeTab
+    ? document.querySelector(`.subtab.active`)?.textContent || tabLabels[activeTab]
+    : tabLabels[activeTab] || 'All releases';
+
+  const titleEl = document.getElementById('grid-title');
+  const countEl = document.getElementById('grid-count');
+  if (titleEl) titleEl.textContent = label;
+  if (countEl) countEl.textContent = `Showing ${visible} release${visible !== 1 ? 's' : ''}`;
+  updateMonthCounts();
+}
+
+/* Month-grouped sort — inserts headings and sorts newest → oldest */
+const MONTH_MAP = {
+  january:1,february:2,march:3,april:4,may:5,june:6,
+  july:7,august:8,september:9,october:10,november:11,december:12,
+  jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12
+};
+const MONTH_NAMES = ['','January','February','March','April','May','June','July','August','September','October','November','December'];
+
+function parseDateNum(card) {
+  const chip = card.querySelector('.chip-date');
+  if (!chip) return 0;
+  const txt = chip.textContent.replace('📅','').trim().toLowerCase();
+  const m = txt.match(/(\d{1,2})?[-–\s]*([a-z]+)[,\s]+(\d{4})/);
+  if (!m) {
+    const m2 = txt.match(/([a-z]+)\s+(\d{4})/);
+    if (m2) return parseInt(m2[2]) * 100 + (MONTH_MAP[m2[1]] || 0);
+    const m3 = txt.match(/(\d{4})/);
+    return m3 ? parseInt(m3[1]) * 100 : 0;
+  }
+  return parseInt(m[3]) * 10000 + (MONTH_MAP[m[2]] || 0) * 100 + parseInt(m[1] || 1);
+}
+
+/* Parse a plain date string (e.g. "1 December 2025" or "November 2025") → YYYYMMDD integer */
+function parseDateStr(dateStr) {
+  const txt = (dateStr || '').trim().toLowerCase();
+  const m = txt.match(/(\d{1,2})?[-–\s]*([a-z]+)[,\s]+(\d{4})/);
+  if (m) return parseInt(m[3]) * 10000 + (MONTH_MAP[m[2]] || 0) * 100 + parseInt(m[1] || 1);
+  const m2 = txt.match(/([a-z]+)\s+(\d{4})/);
+  if (m2) return parseInt(m2[2]) * 10000 + (MONTH_MAP[m2[1]] || 0) * 100 + 1;
+  return 0;
+}
+
+/* Hot off the press — date range label + dynamically populated chips */
+(function populateHotOffThePress() {
+  const el    = document.getElementById('ntw-daterange');
+  const chips = document.getElementById('ntw-chips');
+  if (!el || !chips) return;
+
+  const now = new Date();
+  const day = now.getDay();
+  const diffToMon = (day === 0) ? -6 : 1 - day;
+  const mon = new Date(now); mon.setDate(now.getDate() + diffToMon);
+  const sun = new Date(mon); sun.setDate(mon.getDate() + 6);
+
+  const fmt = (d, showYear) => d.toLocaleDateString('en-AU', {
+    day: 'numeric', month: 'short', ...(showYear ? { year: 'numeric' } : {})
+  });
+  const sameMonth = mon.getMonth() === sun.getMonth();
+  el.textContent = sameMonth
+    ? `${mon.getDate()} – ${fmt(sun, true)}`
+    : `${fmt(mon)} – ${fmt(sun, true)}`;
+
+  const toNum = d => d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
+  const monNum = toNum(mon);
+  const sunNum = toNum(sun);
+
+  const dotColors = {
+    'tag-heroai':      'var(--purple)',
+    'tag-hr':          'var(--cyan)',
+    'tag-payroll':     '#ef4444',
+    'tag-recruitment': 'var(--violet)',
+    'tag-automation':  'var(--purple)',
+    'tag-time':        'var(--amber)',
+    'tag-security':    '#f59e0b',
+    'tag-benefits':    '#0891b2',
+    'tag-learning':    '#ec4899',
+    'tag-onboarding':  '#16a34a',
+    'tag-performance': '#8b5cf6'
+  };
+
+  const thisWeek = Object.entries(releases)
+    .filter(([, r]) => { const n = parseDateStr(r.date); return n >= monNum && n <= sunNum; })
+    .sort(([, a], [, b]) => parseDateStr(b.date) - parseDateStr(a.date));
+
+  chips.innerHTML = thisWeek.length
+    ? thisWeek.map(([key, r]) =>
+        `<div class="ntw-chip" onclick="openModal('${key}')">` +
+        `<span class="dot" style="background:${dotColors[r.tagClass] || 'var(--purple)'}"></span>` +
+        `${r.title}</div>`
+      ).join('')
+    : `<span style="color:var(--muted);font-size:.8rem">No releases this week yet.</span>`;
+})();
+
+function getMonthKey(card) {
+  const n = parseDateNum(card);
+  if (!n) return 'Undated';
+  const yr = Math.floor(n / 10000);
+  const mo = Math.floor((n % 10000) / 100);
+  return `${MONTH_NAMES[mo] || 'Unknown'} ${yr}`;
+}
+
+function buildMonthGroups() {
+  const grid = document.getElementById('cards-grid');
+  if (!grid) return;
+  // Remove existing month headers
+  grid.querySelectorAll('.month-group').forEach(el => el.remove());
+  // Sort all cards
+  const cards = [...grid.querySelectorAll('.rcard')].sort((a,b) => parseDateNum(b) - parseDateNum(a));
+  cards.forEach(c => grid.appendChild(c));
+  // Insert month headers
+  let lastKey = null;
+  cards.forEach(card => {
+    const key = getMonthKey(card);
+    if (key !== lastKey) {
+      const hdr = document.createElement('div');
+      hdr.className = 'month-group';
+      hdr.dataset.month = key;
+      hdr.innerHTML = `<h3>${key}</h3><div class="month-group-line"></div><span class="month-group-count"></span>`;
+      grid.insertBefore(hdr, card);
+      lastKey = key;
+    }
+  });
+  updateMonthCounts();
+}
+
+function updateMonthCounts() {
+  const grid = document.getElementById('cards-grid');
+  if (!grid) return;
+  const headers = [...grid.querySelectorAll('.month-group')];
+  headers.forEach((hdr, i) => {
+    const next = headers[i + 1];
+    let node = hdr.nextElementSibling;
+    let count = 0;
+    while (node && node !== next) {
+      if (node.classList.contains('rcard') && !node.classList.contains('hidden')) count++;
+      node = node.nextElementSibling;
+    }
+    hdr.style.display = count === 0 ? 'none' : 'flex';
+    const badge = hdr.querySelector('.month-group-count');
+    if (badge) badge.textContent = count === 1 ? '1 release' : `${count} releases`;
+  });
+}
+
+buildMonthGroups();
+
+/* ── Hero stats — calculated from card dates ── */
+(function updateHeroStats() {
+  const now = new Date();
+
+  // Week: Mon–Sun bounds as YYYYMMDD integers
+  const day = now.getDay();
+  const diffToMon = (day === 0) ? -6 : 1 - day;
+  const mon = new Date(now); mon.setDate(now.getDate() + diffToMon);
+  const sun = new Date(mon); sun.setDate(mon.getDate() + 6);
+  const monNum = mon.getFullYear() * 10000 + (mon.getMonth() + 1) * 100 + mon.getDate();
+  const sunNum = sun.getFullYear() * 10000 + (sun.getMonth() + 1) * 100 + sun.getDate();
+
+  // Month: first day of current month
+  const monthStart = now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + 1;
+
+  // 6 months ago: first day of that month
+  const sixAgo = new Date(now); sixAgo.setMonth(sixAgo.getMonth() - 6);
+  const sixStart = sixAgo.getFullYear() * 10000 + (sixAgo.getMonth() + 1) * 100 + 1;
+
+  let weekCount = 0, monthCount = 0, sixCount = 0;
+
+  document.querySelectorAll('.rcard').forEach(card => {
+    const d = parseDateNum(card);
+    if (!d) return;
+    if (d >= monNum && d <= sunNum) weekCount++;
+    if (d >= monthStart) monthCount++;
+    if (d >= sixStart) sixCount++;
+  });
+
+  const swEl = document.getElementById('stat-week');
+  const smEl = document.getElementById('stat-month');
+  const s6El = document.getElementById('stat-6months');
+  if (swEl) swEl.textContent = weekCount || '0';
+  if (smEl) smEl.textContent = monthCount || '0';
+  if (s6El) s6El.textContent = sixCount >= 100 ? sixCount + '+' : sixCount || '0';
+})();
+
+/* ── Search ── */
+let searchQuery = '';
+
+function onSearchInput(val) {
+  searchQuery = val.trim().toLowerCase();
+  applyFilter();
+}
+
+function clearSearch() {
+  searchQuery = '';
+  applyFilter();
+}
+
+
+/* ── Sidebar ── */
+function sidebarNav(link, tab) {
+  document.querySelectorAll('.snav-link').forEach(l => l.classList.remove('active'));
+  link.classList.add('active');
+  if (tab === 'all') {
+    exitSubPage();
+    hideReport();
+  } else if (tab === 'release-report') {
+    exitSubPage();
+    showReport();
+  } else {
+    hideReport();
+    goToArea(tab);
+  }
+  if (window.innerWidth <= 960) closeSidebar();
+}
+
+function showReport() {
+  const wrap = document.getElementById('report-wrap');
+  const lpHero = document.querySelector('.lp-hero');
+  const ntw = document.querySelector('.ntw-wrap');
+  const explore = document.querySelector('.explore-wrap');
+  const lpResults = document.getElementById('lp-results-wrap');
+  if (lpHero) lpHero.style.display = 'none';
+  if (ntw) ntw.style.display = 'none';
+  if (explore) explore.style.display = 'none';
+  if (lpResults) lpResults.style.display = 'none';
+  if (wrap) { wrap.style.display = 'block'; renderReport(); }
+  const _mc = document.querySelector('.main-content'); if (_mc) _mc.scrollTop = 0;
+}
+
+function hideReport() {
+  const wrap = document.getElementById('report-wrap');
+  if (wrap) wrap.style.display = 'none';
+}
+
+function renderReport() {
+  const wrap = document.getElementById('report-wrap');
+  if (!wrap) return;
+
+  const now = new Date();
+  const monthStart = now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + 1;
+  const d3 = new Date(now); d3.setMonth(d3.getMonth() - 3);
+  const threeStart = d3.getFullYear() * 10000 + (d3.getMonth() + 1) * 100 + 1;
+
+  const all = Object.values(releases);
+  const total = all.length;
+  let thisMonth = 0, last3 = 0;
+  all.forEach(r => {
+    const d = parseDateStr(r.date);
+    if (d >= monthStart) thisMonth++;
+    if (d >= threeStart) last3++;
+  });
+
+  // Detect actual data span from earliest release date
+  const allDates = all.map(r => parseDateStr(r.date)).filter(Boolean);
+  const minDate = Math.min(...allDates);
+  const minYr = Math.floor(minDate / 10000), minMo = Math.floor((minDate % 10000) / 100);
+  const spanStart = new Date(minYr, minMo - 1, 1);
+
+  // By tag area
+  const tagLabels = {
+    'tag-hr': '🧑‍💼 HR', 'tag-heroai': '🤖 Hero AI', 'tag-payroll': '💰 Payroll',
+    'tag-recruitment': '🎯 Recruitment', 'tag-automation': '⚙️ Automations',
+    'tag-time': '⏰ Time & Attendance', 'tag-security': '🔒 Security',
+    'tag-benefits': '🎁 Benefits', 'tag-learning': '📚 Learning',
+    'tag-onboarding': '🚀 Onboarding', 'tag-performance': '📈 Performance'
+  };
+  const tagColors = {
+    'tag-hr': 'var(--cyan)', 'tag-heroai': 'var(--purple)', 'tag-payroll': '#ef4444',
+    'tag-recruitment': 'var(--violet)', 'tag-automation': 'var(--purple)',
+    'tag-time': 'var(--amber)', 'tag-security': '#f59e0b', 'tag-benefits': '#0891b2',
+    'tag-learning': '#ec4899', 'tag-onboarding': '#16a34a', 'tag-performance': '#8b5cf6'
+  };
+  const byCat = {};
+  all.forEach(r => { byCat[r.tagClass] = (byCat[r.tagClass] || 0) + 1; });
+  const catSorted = Object.entries(byCat).sort(([,a],[,b]) => b - a);
+  const maxCat = catSorted[0]?.[1] || 1;
+  const barRows = catSorted.map(([cls, n]) => `
+    <div class="rbar-row">
+      <div class="rbar-label">${tagLabels[cls] || cls}</div>
+      <div class="rbar-track"><div class="rbar-fill" style="width:${Math.round(n/maxCat*100)}%;background:${tagColors[cls]||'var(--purple)'}"></div></div>
+      <div class="rbar-count">${n}</div>
+    </div>`).join('');
+
+  // Monthly trend — driven by actual data span
+  const monthBuckets = [];
+  const cursor = new Date(spanStart);
+  while (cursor <= now) {
+    const yr = cursor.getFullYear(), mo = cursor.getMonth() + 1;
+    const key = yr * 10000 + mo * 100 + 1;
+    const keyEnd = yr * 10000 + mo * 100 + 31;
+    const count = all.filter(r => { const n = parseDateStr(r.date); return n >= key && n <= keyEnd; }).length;
+    monthBuckets.push({ label: MONTH_NAMES[mo].slice(0,3) + ' \'' + String(yr).slice(2), count });
+    cursor.setMonth(cursor.getMonth() + 1);
+  }
+  const spanMonths = monthBuckets.length || 1;
+  const avgPerMonth = Math.round(total / spanMonths);
+  const maxMonth = Math.max(...monthBuckets.map(b => b.count), 1);
+  const trendCols = monthBuckets.map(b => {
+    const barH = b.count === 0 ? 3 : Math.max(4, Math.round(b.count / maxMonth * 100));
+    return `
+    <div class="trend-col">
+      <div class="trend-bar-wrap">
+        <div class="trend-bar" style="height:${barH}px" data-tip="${b.label}: ${b.count} release${b.count!==1?'s':''}"></div>
+      </div>
+      <div class="trend-month">${b.label}</div>
+    </div>`;
+  }).join('');
+
+  // Plan tier breakdown
+  const tierMap = { 'All organisations': 0, 'Plus & Platinum': 0, 'Unlimited': 0, 'Other': 0 };
+  all.forEach(r => {
+    const p = (r.plan || '').toLowerCase();
+    if (p.includes('all org') || p.includes('all plan') || p === 'all organisations') tierMap['All organisations']++;
+    else if (p.includes('unlimited')) tierMap['Unlimited']++;
+    else if (p.includes('plus') || p.includes('platinum')) tierMap['Plus & Platinum']++;
+    else tierMap['Other']++;
+  });
+  const tierColors = { 'All organisations': '#16a34a', 'Plus & Platinum': 'var(--purple)', 'Unlimited': '#0891b2', 'Other': 'var(--amber)' };
+  const tierRows = Object.entries(tierMap).map(([label, n]) => `
+    <div class="region-row">
+      <div class="region-pill" style="background:${tierColors[label]}20;color:${tierColors[label]}">${n}</div>
+      <div class="region-label">${label}</div>
+      <div class="region-pct">${Math.round(n/total*100)}%</div>
+    </div>`).join('');
+
+
+  const coverageLabel = `${MONTH_NAMES[minMo]} ${minYr} – ${MONTH_NAMES[now.getMonth()+1]} ${now.getFullYear()}`;
+
+  wrap.innerHTML = `
+    <div class="report-hero">
+      <div class="report-hero-label">Resources</div>
+      <h1>Release Report</h1>
+      <p>Volume and breadth of Employment Hero product releases tracked in this hub. Coverage: ${coverageLabel}.</p>
+    </div>
+    <div class="report-body">
+      <div class="report-stats">
+        <div class="rstat"><div class="rstat-val">${total}</div><div class="rstat-label">Total releases tracked</div></div>
+        <div class="rstat"><div class="rstat-val">${thisMonth}</div><div class="rstat-label">This month</div></div>
+        <div class="rstat"><div class="rstat-val">${last3}</div><div class="rstat-label">Last 3 months</div></div>
+        <div class="rstat"><div class="rstat-val">${avgPerMonth}</div><div class="rstat-label">Avg releases / month</div></div>
+      </div>
+
+      <div class="report-section">
+        <div class="report-section-title">Release trend — ${coverageLabel}</div>
+        <div class="report-panel">
+          <div class="trend-chart">${trendCols}</div>
+        </div>
+      </div>
+
+      <div class="report-section">
+        <div class="report-section-title">Releases by product area</div>
+        ${barRows}
+      </div>
+
+      <div class="report-section">
+        <div class="report-section-title">Plan tier coverage</div>
+        <div class="report-panel">${tierRows}</div>
+      </div>
+    </div>`;
+}
+
+function syncSidebarActive(tab) {
+  document.querySelectorAll('.snav-link').forEach(l => {
+    l.classList.toggle('active', l.dataset.stab === tab);
+  });
+}
+
+/* ── Dark / light mode toggle ── */
+function toggleTheme() {
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  if (isDark) {
+    document.documentElement.removeAttribute('data-theme');
+    localStorage.setItem('eh-theme', 'light');
+  } else {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    localStorage.setItem('eh-theme', 'dark');
+  }
+}
+
+function toggleSidebar() {
+  const s = document.getElementById('sidebar');
+  const o = document.getElementById('sidebar-overlay');
+  s.classList.toggle('open');
+  o.classList.toggle('open');
+}
+
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebar-overlay').classList.remove('open');
+}
+
+/* ── Sub-page mode ── */
+const productAreas = {
+  'all-updates': {
+    icon: '📦', name: 'All Releases',
+    desc: 'Every feature, fix and improvement shipped across all Employment Hero product areas — sorted newest to oldest.',
+    gradient: 'linear-gradient(135deg, #0A0010 0%, #2D0649 40%, #7622D7 75%, #A569FF 100%)',
+  },
+  heroai: {
+    icon: '🤖', name: 'HeroAI Hub',
+    desc: 'AI-powered features built into every corner of Employment Hero — from intelligent recruitment matching to automated leave approvals and smarter compliance.',
+    gradient: 'linear-gradient(135deg, #0A0010 0%, #2D0649 45%, #7622D7 100%)',
+  },
+  hr: {
+    icon: '👥', name: 'HR Platform',
+    desc: 'Core HR capabilities for managing your workforce — employment details, documents, performance reviews, and everything your people team needs in one place.',
+    gradient: 'linear-gradient(135deg, #002A40 0%, #006B9E 50%, #40D1FF 100%)',
+  },
+  payroll: {
+    icon: '💰', name: 'Payroll',
+    desc: 'Accurate, compliant payroll processing across AU and NZ — built to handle the complexity of multi-region payroll at scale.',
+    gradient: 'linear-gradient(135deg, #7f1d1d 0%, #b91c1c 50%, #ef4444 100%)',
+  },
+  recruitment: {
+    icon: '🔍', name: 'Recruitment',
+    desc: 'End-to-end recruitment — AI-powered job matching, ATS integrations, and a better jobseeker experience that helps you hire faster and smarter.',
+    gradient: 'linear-gradient(135deg, #2D0649 0%, #7622D7 50%, #A569FF 100%)',
+  },
+  performance: {
+    icon: '🎯', name: 'Performance Management',
+    desc: 'Goals, disciplinary workflows, and performance reviews designed to help managers develop their people, track progress, and build high-performing teams.',
+    gradient: 'linear-gradient(135deg, #1a0335 0%, #460078 50%, #A569FF 100%)',
+  },
+  security: {
+    icon: '🔒', name: 'Security & ITOps',
+    desc: 'Account recovery, multi-factor authentication, and real-time threat detection — keeping your organisation and employee data protected at every layer.',
+    gradient: 'linear-gradient(135deg, #3A2000 0%, #7A4500 50%, #FFA000 100%)',
+  },
+  automation: {
+    icon: '⚡', name: 'Automations',
+    desc: 'Smart workflow automations that eliminate repetitive manual tasks — so your HR and payroll teams can focus on work that actually matters.',
+    gradient: 'linear-gradient(135deg, #0A0010 0%, #2D0649 50%, #7622D7 100%)',
+  },
+  time: {
+    icon: '🕐', name: 'Rostering & Timesheets',
+    desc: 'Rostering, timesheets, and attendance tracking that give managers full visibility over hours worked — and give employees clarity on every shift.',
+    gradient: 'linear-gradient(135deg, #3A2000 0%, #8A4800 50%, #FFA000 100%)',
+  },
+  benefits: {
+    icon: '💎', name: 'Benefits & Perks',
+    desc: 'HeroPoints, group benefits, and workplace perks that help you attract and retain great people — making Employment Hero a genuinely great place to work.',
+    gradient: 'linear-gradient(135deg, #002A40 0%, #006B9E 50%, #40D1FF 100%)',
+  },
+  learning: {
+    icon: '🎓', name: 'Learning',
+    desc: 'Course management and structured learning pathways that upskill your team on the job — building capability without pulling people away from their work.',
+    gradient: 'linear-gradient(135deg, #500724 0%, #9d174d 50%, #ec4899 100%)',
+  },
+  onboarding: {
+    icon: '🚀', name: 'Digital Onboarding',
+    desc: 'Integrated payroll setup and digital onboarding workflows that get new hires up and running from day one — with fewer errors and less back-and-forth.',
+    gradient: 'linear-gradient(135deg, #1A3A00 0%, #3A6B00 50%, #BAFC58 100%)',
+  },
+  contractors: {
+    icon: '🤝', name: 'Contractors',
+    desc: 'Everything Employment Hero has shipped to support contractor management — classification, custom fields, payroll codes, learning access, and manager permissions.',
+    gradient: 'linear-gradient(135deg, #001a1a 0%, #00474a 50%, #00897b 100%)',
+  },
+};
+
+function getAreaCounts(tab) {
+  const now = new Date();
+  const monthStart = now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + 1;
+  const threeAgo = new Date(now); threeAgo.setMonth(threeAgo.getMonth() - 3);
+  const threeStart = threeAgo.getFullYear() * 10000 + (threeAgo.getMonth() + 1) * 100 + 1;
+  let month = 0, threeMonths = 0;
+  if (tab === 'all-updates') {
+    Object.values(releases).forEach(r => {
+      const d = parseDateStr(r.date);
+      if (d >= monthStart) month++;
+      if (d >= threeStart) threeMonths++;
+    });
+  } else {
+    const tabList = areaSubTabs[tab] || [];
+    const isKeyBased = tabList.length > 0 && tabList[0].keys !== null;
+    if (isKeyBased) {
+      const allKeys = new Set(tabList.flatMap(t => t.keys || []));
+      Object.entries(releases).forEach(([key, r]) => {
+        if (!allKeys.has(key)) return;
+        const d = parseDateStr(r.date);
+        if (d >= monthStart) month++;
+        if (d >= threeStart) threeMonths++;
+      });
+    } else {
+      document.querySelectorAll('.rcard').forEach(card => {
+        if (!(card.dataset.cats || '').split(' ').includes(tab)) return;
+        const d = parseDateNum(card);
+        if (d >= monthStart) month++;
+        if (d >= threeStart) threeMonths++;
+      });
+    }
+  }
+  return { month, threeMonths };
+}
+
+/* ── Subtab definitions per product area (null keys = show all) ── */
+const areaSubTabs = {
+  heroai: [
+    { label: 'All HeroAI',     keys: null },
+    { label: 'Chat & Widget',  keys: ['heroai-widget-freetext-first','heroai-tasks-data-lookup','heroai-widget-inline-input','heroai-ask-about-goals','heroai-9box-talent-grid','heroai-company-feed-shoutouts','ai-insights-reports'] },
+    { label: 'Mobile',         keys: ['heroai-voice-to-text','heroai-tab-bottom-nav'] },
+    { label: 'Recruitment AI', keys: ['recruitment-ai-notetaker'] },
+  ],
+  hr: [
+    { label: 'All HR',                  keys: null },
+    { label: 'Employment Details',       keys: ['contractor-status-concluded','add-worker-classification-wizard','unified-people-list','contractor-uplift-people-list','people-list-direct-reports-filter','org-chart-all-worker-types','unified-workforce-volunteers','position-management','termination-report-contractors','contractor-unavailability-self-service'] },
+    { label: 'Leave',                    keys: ['team-calendar-unified-view','smarter-leave-auto-approvals'] },
+    { label: 'Documents & Policies',     keys: ['my-documents-consolidation','doc-studio-migration-existing-orgs','doc-studio-policy-templates-standard','doc-template-headers-footers','contractor-uploaded-documents-sharing','mm-uploaded-docs-manager-visibility','hr-certification-status-optional','salary-change-letter-variables','heroforce-peo-hr-document-visibility'] },
+    { label: 'Platform & Engagement',    keys: ['eh-work-careers-pillar-move','eh-work-ui-consistency','legacy-requisitions-onboarding-approvals-sunset','offboarding-checklist-triggers','expense-management-reporting-employees-scope','heroforce-custom-forms','heroforce-nz-self-serve-onboarding','heroforce-roi-full-hiring-journey','tasks-milestones-email-editor','volunteers-in-reports'] },
+  ],
+  payroll: [
+    { label: 'All Payroll', keys: null },
+    { label: 'Global',      keys: ['pay-condition-number-of-days'] },
+    { label: 'Australia',   keys: ['payday-super-qe-mcb','pcc-pay-conditions-comparison','payroll-tags-award-redesign','au-py-multi-period-rule-sets','award-preserve-custom-rule-order'] },
+    { label: 'New Zealand', keys: ['nz-payroll-piece-rate-minimum-wage'] },
+  ],
+  recruitment: [
+    { label: 'All Recruitment',      keys: null },
+    { label: 'ATS & Integrations',   keys: ['ats-email-templates-branding','ats-candidate-social-links','ats-search-match-context','ats-position-description','recruitment-talent-pool-search-tags','recruitment-google-calendar-ats-sync','recruitment-bulk-cv-upload-talent-pool','recruitment-reference-check-improvements'] },
+    { label: 'Jobseeker Experience', keys: ['hero-foundation-direct-signup','find-talent-personalised-messaging','find-talent-matches-jobs-page','recruitment-job-match-popover','talent-employee-referral-programme','recruitment-pipeline-visibility'] },
+  ],
+  time: [
+    { label: 'All Time & Attendance', keys: null },
+    { label: 'Rostering',             keys: ['roster-work-types-open-shifts','roster-lightspeed-pos','roster-management-filters','roster-create-leave-from-shift','roster-budget-csv-export','heroforce-roster-shift-costs'] },
+    { label: 'Timesheets',            keys: ['roster-future-timesheets-block','unify-timesheets','roster-timesheets-qol-may26','timesheets-ftux','time-picker-v2','time-picker-v2-rostering'] },
+  ],
+  security: [
+    { label: 'All Security',          keys: null },
+    { label: 'Account Recovery',      keys: ['account-recovery-email-change','jobs-unified-signup-auth'] },
+    { label: 'Threat Detection',      keys: ['payroll-risk-scoring-sensitive-actions','security-bad-actor-enforcement','security-mfa-risk-scoring','payroll-sender-name-registration'] },
+    { label: 'IT & Integrations',     keys: ['openapi-leave-permissions-alignment','openapi-forms-read-endpoints','openapi-forms-responses-assignments','openapi-leave-balance','openapi-forms-crud-endpoints','openapi-forms-categories','openapi-worksites-permissions','payroll-saml-sso','payroll-expiring-self-setup-links','security-asset-register-bulk-assignment'] },
+    { label: 'Permissions',           keys: ['permissions-scope-exclusions','security-goals-okrs-permissions'] },
+  ],
+  automation: [
+    { label: 'All Automations',  keys: null },
+    { label: 'Custom Forms',     keys: ['forms-dynamic-notification-recipients','forms-bulk-export-selected','forms-daily-summary-notifications'] },
+    { label: 'Workflows',        keys: ['workflow-leave-balance-conditions'] },
+  ],
+  benefits: [
+    { label: 'All Benefits',   keys: null },
+    { label: 'Perks & Super',  keys: ['heroclear-billing','hr-ato-integration'] },
+  ],
+  learning: [
+    { label: 'All Learning',    keys: null },
+    { label: 'Go1',             keys: ['go1-shareable-links'] },
+  ],
+  onboarding: [
+    { label: 'All Onboarding', keys: null },
+    { label: 'ANZ',            keys: ['do-welcome-video-payroll-responsibilities'] },
+    { label: 'Global',         keys: ['heroforce-employment-agreement-signatory-flow'] },
+  ],
+  contractors: [
+    { label: 'All Contractors',       keys: ['contractor-unavailability-self-service','contractor-status-concluded','contractor-uplift-people-list','contractor-uploaded-documents-sharing','termination-report-contractors'] },
+  ],
+  performance: [
+    { label: 'All Performance', keys: null },
+    { label: 'Reviews',         keys: ['360-reviews-email-settings','performance-recurring-review-cycles','performance-reviews-mobile','performance-compensation-award-employees','mm-compensation-custom-columns'] },
+    { label: '1:1s',            keys: ['performance-employee-file-development-tabs'] },
+    { label: 'Disciplinary',    keys: ['mm-disciplinary-record-au-nz'] },
+    { label: 'Company Feed',    keys: ['chat-private-channels','chat-accessibility-notifications','connect-dashboard-widget'] },
+  ],
+};
+
+let activeAreaSubTab = null; // tracks current subtab index within a module view
+
+/* Render subtab pills for the active product area */
+function renderSubTabs(tab) {
+  const tabs = areaSubTabs[tab];
+  const row = document.getElementById('lp-subtabs-row');
+  const wrap = document.getElementById('lp-subtabs-wrap');
+  if (!row || !wrap) return;
+
+  if (!tabs || tabs.length <= 1) {
+    wrap.style.display = 'none';
+    return;
+  }
+
+  // Filter out tabs with no matching releases (empty or all keys absent from releases)
+  const visible = tabs.filter(t =>
+    t.keys === null || (t.keys.length > 0 && t.keys.some(k => k in releases))
+  );
+
+  if (visible.length <= 1) {
+    wrap.style.display = 'none';
+    return;
+  }
+
+  activeAreaSubTab = 0;
+  row.innerHTML = visible.map((t, i) =>
+    `<button class="subtab${i === 0 ? ' active' : ''}" onclick="selectAreaSubTab(${i},'${tab}')">${t.label}</button>`
+  ).join('');
+
+  // Store filtered tabs so selectAreaSubTab uses the right index
+  areaSubTabs[`_visible_${tab}`] = visible;
+  wrap.style.display = 'block';
+}
+
+/* Handle subtab click — re-filter cards for the selected subtab */
+function selectAreaSubTab(index, tab) {
+  activeAreaSubTab = index;
+  document.querySelectorAll('#lp-subtabs-row .subtab').forEach((btn, i) => {
+    btn.classList.toggle('active', i === index);
+  });
+  buildAreaCards(tab, index);
+  const _mc = document.querySelector('.main-content'); if (_mc) _mc.scrollTop = 0;
+}
+
+/* Build and render release cards for a module into lp-cards-grid */
+function buildAreaCards(tab, subIndex) {
+  const tabCatMap = {
+    'tag-heroai': 'heroai', 'tag-hr': 'hr', 'tag-payroll': 'payroll',
+    'tag-recruitment': 'recruitment', 'tag-automation': 'automation',
+    'tag-time': 'time', 'tag-security': 'security', 'tag-benefits': 'benefits',
+    'tag-learning': 'learning', 'tag-onboarding': 'onboarding',
+    'tag-performance': 'performance'
+  };
+  const barColorMap = {
+    'tag-heroai': 'var(--purple)', 'tag-hr': 'var(--cyan)',
+    'tag-payroll': '#ef4444',      'tag-recruitment': 'var(--violet)',
+    'tag-automation': 'var(--purple)', 'tag-time': 'var(--amber)',
+    'tag-security': '#f59e0b', 'tag-benefits': '#0891b2',
+    'tag-learning': '#ec4899', 'tag-onboarding': '#16a34a',
+    'tag-performance': '#8b5cf6'
+  };
+
+  const isAll = tab === 'all-updates';
+  const tabList = areaSubTabs[`_visible_${tab}`] || areaSubTabs[tab] || [];
+  const subDef = isAll ? null : tabList[subIndex];
+  const keySet = subDef && subDef.keys ? new Set(subDef.keys) : null;
+  const matching = Object.entries(releases)
+    .filter(([key, r]) => isAll || (keySet ? keySet.has(key) : tabCatMap[r.tagClass] === tab))
+    .sort(([, a], [, b]) => parseDateStr(b.date) - parseDateStr(a.date));
+  const area = productAreas[tab] || { name: tab };
+  const lpGrid = document.getElementById('lp-cards-grid');
+
+  if (lpGrid) {
+    // Group sorted releases by calendar month
+    const groups = [];
+    let currentGroup = null;
+    matching.forEach(([key, r]) => {
+      const n = parseDateStr(r.date);
+      const yr = Math.floor(n / 10000);
+      const mo = Math.floor((n % 10000) / 100);
+      const monthKey = n ? `${MONTH_NAMES[mo] || 'Unknown'} ${yr}` : 'Undated';
+      if (!currentGroup || currentGroup.key !== monthKey) {
+        currentGroup = { key: monthKey, items: [] };
+        groups.push(currentGroup);
+      }
+      currentGroup.items.push([key, r]);
+    });
+
+    // Render month dividers + cards
+    let html = '';
+    groups.forEach(group => {
+      const countLabel = group.items.length === 1 ? '1 release' : `${group.items.length} releases`;
+      html += `<div class="month-group">
+        <h3>${group.key}</h3>
+        <div class="month-group-line"></div>
+        <span class="month-group-count">${countLabel}</span>
+      </div>`;
+      group.items.forEach(([key, r]) => {
+        const bar = barColorMap[r.tagClass] || 'var(--purple)';
+        const cat = tabCatMap[r.tagClass] || '';
+        const safeKey = key.replace(/'/g, "\\'");
+        html += `<article class="rcard" data-cats="${cat}" onclick="openModal('${safeKey}')">
+          <div class="rcard-bar" style="background:${bar}"></div>
+          <div class="rcard-body">
+            <span class="rcard-tag ${r.tagClass}">${r.tag}</span>
+            <h4>${r.title}</h4>
+            <p>${r.problem || ''}</p>
+            <div class="rcard-chips">
+              <span class="chip chip-date">📅 ${r.date}</span>
+              <span class="chip chip-plan">${r.plan}</span>
+              <span class="chip chip-region">${r.region}</span>
+            </div>
+          </div>
+        </article>`;
+      });
+    });
+    lpGrid.innerHTML = html;
+  }
+}
+
+function enterSubPage(tab, sub) {
+  const area = productAreas[tab] || { icon: '📦', name: tab, desc: '', gradient: 'linear-gradient(135deg, #2d0649, #7622d7)' };
+
+  // Clear any active search state so the results label doesn't bleed into area view
+  const lpLabel = document.getElementById('lp-results-label');
+  if (lpLabel) lpLabel.textContent = '';
+  const navClear = document.getElementById('nav-search-clear');
+  if (navClear) navClear.classList.remove('show');
+  searchPageActive = false;
+
+  // renderSubTabs must run first so _visible_{tab} is populated before buildAreaCards reads it
+  renderSubTabs(tab);
+  buildAreaCards(tab, sub ?? 0);
+  const counts = getAreaCounts(tab);
+
+  // Populate area header
+  document.getElementById('ah-icon').textContent = area.icon;
+  document.getElementById('ah-name').textContent = area.name;
+  document.getElementById('ah-desc').textContent = area.desc;
+  document.getElementById('ah-stat-month').textContent = counts.month || '0';
+  document.getElementById('ah-stat-3months').textContent = counts.threeMonths || '0';
+  document.getElementById('area-header').style.background = area.gradient;
+
+  // Show/hide sections
+  document.getElementById('area-header').classList.add('show');
+  const heroEl = document.querySelector('.hero');
+  if (heroEl) heroEl.style.display = 'none';
+  document.querySelector('.ntw-wrap').style.display = 'none';
+  const lpHero = document.querySelector('.lp-hero');
+  const exploreWrap = document.querySelector('.explore-wrap');
+  if (lpHero) lpHero.style.display = 'none';
+  if (exploreWrap) exploreWrap.style.display = 'none';
+  const lpResults = document.getElementById('lp-results-wrap');
+  if (lpResults) lpResults.style.display = 'block';
+  document.body.classList.add('subpage-mode');
+  const _mc = document.querySelector('.main-content'); if (_mc) _mc.scrollTop = 0;
+}
+
+function exitSubPage() {
+  history.pushState('', document.title, window.location.pathname + window.location.search);
+  document.getElementById('area-header').classList.remove('show');
+  const heroEl = document.querySelector('.hero');
+  if (heroEl) heroEl.style.display = '';
+  document.querySelector('.ntw-wrap').style.display = '';
+  const lpHero = document.querySelector('.lp-hero');
+  const exploreWrap = document.querySelector('.explore-wrap');
+  if (lpHero) lpHero.style.display = '';
+  if (exploreWrap) exploreWrap.style.display = '';
+  const lpGrid = document.getElementById('lp-cards-grid');
+  if (lpGrid) lpGrid.innerHTML = '';
+  const lpResults = document.getElementById('lp-results-wrap');
+  if (lpResults) lpResults.style.display = 'none';
+  const lpSubTabsWrap = document.getElementById('lp-subtabs-wrap');
+  if (lpSubTabsWrap) lpSubTabsWrap.style.display = 'none';
+  activeAreaSubTab = null;
+  document.body.classList.remove('subpage-mode');
+  activeTab = 'all';
+  activeSub = null;
+  applyFilter();
+  syncSidebarActive('all');
+  const _mc = document.querySelector('.main-content'); if (_mc) _mc.scrollTop = 0;
+}
+
+function goToArea(tab, sub) {
+  const hash = sub ? `${tab}:${sub}` : tab;
+  history.pushState({ subPage: true, tab, sub }, '', '#' + hash);
+  // Set activeTab directly (no .tab buttons in landing page DOM)
+  activeTab = tab;
+  activeSub = sub || null;
+  applyFilter();
+  syncSidebarActive(tab);
+  enterSubPage(tab, sub);
+}
+
+window.addEventListener('popstate', function() {
+  const hash = window.location.hash.replace('#', '');
+  if (hash) {
+    const [tab, sub] = hash.split(':');
+    activeTab = tab;
+    activeSub = sub || null;
+    applyFilter();
+    syncSidebarActive(tab);
+    enterSubPage(tab, sub);
+  } else {
+    document.getElementById('area-header').classList.remove('show');
+    const heroElP = document.querySelector('.hero');
+    if (heroElP) heroElP.style.display = '';
+    document.querySelector('.ntw-wrap').style.display = '';
+    const lpHeroP = document.querySelector('.lp-hero');
+    const exploreWrapP = document.querySelector('.explore-wrap');
+    if (lpHeroP) lpHeroP.style.display = '';
+    if (exploreWrapP) exploreWrapP.style.display = '';
+    const lpGridP = document.getElementById('lp-cards-grid');
+    if (lpGridP) lpGridP.innerHTML = '';
+    const lpResultsP = document.getElementById('lp-results-wrap');
+    if (lpResultsP) lpResultsP.style.display = 'none';
+    const lpSubTabsP = document.getElementById('lp-subtabs-wrap');
+    if (lpSubTabsP) lpSubTabsP.style.display = 'none';
+    activeAreaSubTab = null;
+    document.body.classList.remove('subpage-mode');
+    activeTab = 'all';
+    activeSub = null;
+    applyFilter();
+    syncSidebarActive('all');
+  }
+});
+
+/* On load: read hash and apply sub-page mode */
+(function applyHashFilter() {
+  const hash = window.location.hash.replace('#', '');
+  if (!hash) return;
+  const [tab, sub] = hash.split(':');
+  activeTab = tab;
+  activeSub = sub || null;
+  applyFilter();
+  syncSidebarActive(tab);
+  enterSubPage(tab, sub);
+})();
+
+/* ────────────────────────────
+   LANDING PAGE SEARCH
+──────────────────────────────*/
+// Populate lp stats directly from the releases data object
+(function setLpStats() {
+  const now = new Date();
+  const day = now.getDay();
+  const diffToMon = (day === 0) ? -6 : 1 - day;
+  const mon = new Date(now); mon.setDate(now.getDate() + diffToMon);
+  const sun = new Date(mon); sun.setDate(mon.getDate() + 6);
+  const monNum  = mon.getFullYear() * 10000 + (mon.getMonth() + 1) * 100 + mon.getDate();
+  const sunNum  = sun.getFullYear() * 10000 + (sun.getMonth() + 1) * 100 + sun.getDate();
+  const monthStart = now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + 1;
+  const sixAgo = new Date(now); sixAgo.setMonth(sixAgo.getMonth() - 6);
+  const sixStart = sixAgo.getFullYear() * 10000 + (sixAgo.getMonth() + 1) * 100 + 1;
+
+  let wk = 0, mo = 0, six = 0;
+  Object.values(releases).forEach(r => {
+    const d = parseDateStr(r.date);
+    if (!d) return;
+    if (d >= monNum && d <= sunNum) wk++;
+    if (d >= monthStart) mo++;
+    if (d >= sixStart) six++;
+  });
+
+  const w = document.getElementById('lp-stat-week');
+  const m = document.getElementById('lp-stat-month');
+  const s = document.getElementById('lp-stat-6months');
+  if (w) w.textContent = wk || '0';
+  if (m) m.textContent = mo || '0';
+  if (s) s.textContent = six >= 100 ? six + '+' : (six || '0');
+})();
+
+// Wire landing page search to the sidebar search (reuse filtering)
+const barColorMap = {
+  'tag-heroai':'var(--purple)','tag-hr':'var(--cyan)','tag-payroll':'#ef4444',
+  'tag-recruitment':'var(--violet)','tag-automation':'var(--purple)',
+  'tag-time':'var(--amber)','tag-security':'#f59e0b','tag-benefits':'#0891b2',
+  'tag-learning':'#ec4899','tag-onboarding':'#16a34a','tag-performance':'#8b5cf6'
+};
+const tabCatMap = {
+  'tag-heroai':'heroai','tag-hr':'hr','tag-payroll':'payroll',
+  'tag-recruitment':'recruitment','tag-automation':'automation',
+  'tag-time':'time','tag-security':'security','tag-benefits':'benefits',
+  'tag-learning':'learning','tag-onboarding':'onboarding','tag-performance':'performance'
+};
+
+let searchPageActive = false;
+
+function doSearch(val) {
+  if (!val || !val.trim()) return;
+  const query = val.trim().toLowerCase();
+  const resultsWrap = document.getElementById('lp-results-wrap');
+  const lpGrid      = document.getElementById('lp-cards-grid');
+  const label       = document.getElementById('lp-results-label');
+  if (!resultsWrap || !lpGrid) return;
+
+  // Switch to search-page view
+  const lpHero     = document.querySelector('.lp-hero');
+  const ntw        = document.querySelector('.ntw-wrap');
+  const explore    = document.querySelector('.explore-wrap');
+  const areaHeader = document.getElementById('area-header');
+  const subTabs    = document.getElementById('lp-subtabs-wrap');
+  if (lpHero)     lpHero.style.display    = 'none';
+  if (ntw)        ntw.style.display       = 'none';
+  if (explore)    explore.style.display   = 'none';
+  if (areaHeader) areaHeader.classList.remove('show');
+  if (subTabs)    subTabs.style.display   = 'none';
+  document.body.classList.remove('subpage-mode');
+
+  // Show clear button in nav
+  const clearBtn = document.getElementById('nav-search-clear');
+  if (clearBtn) clearBtn.classList.add('show');
+
+  // Build results
+  const matches = Object.entries(releases)
+    .filter(([, r]) => {
+      const haystack = [r.title, r.problem, r.audience,
+        ...(r.highlights || [])].join(' ').toLowerCase();
+      return haystack.includes(query);
+    })
+    .sort(([, a], [, b]) => parseDateStr(b.date) - parseDateStr(a.date));
+
+  if (label) label.textContent = matches.length
+    ? `${matches.length} result${matches.length !== 1 ? 's' : ''} for "${val.trim()}"`
+    : `No results for "${val.trim()}"`;
+
+  lpGrid.innerHTML = matches.length
+    ? matches.map(([key, r]) => {
+        const bar  = barColorMap[r.tagClass] || 'var(--purple)';
+        const cat  = tabCatMap[r.tagClass]   || '';
+        const safe = key.replace(/'/g, "\\'");
+        return `<article class="rcard" data-cats="${cat}" onclick="openModal('${safe}')">
+          <div class="rcard-bar" style="background:${bar}"></div>
+          <div class="rcard-body">
+            <span class="rcard-tag ${r.tagClass}">${r.tag}</span>
+            <h4>${r.title}</h4>
+            <p>${r.problem || ''}</p>
+            <div class="rcard-chips">
+              <span class="chip chip-date">📅 ${r.date}</span>
+              <span class="chip chip-plan">${r.plan}</span>
+              <span class="chip chip-region">${r.region}</span>
+            </div>
+          </div>
+        </article>`;
+      }).join('')
+    : '';
+
+  resultsWrap.style.display = 'block';
+  searchPageActive = true;
+  const _mc = document.querySelector('.main-content'); if (_mc) _mc.scrollTop = 0;
+  const searchInput = document.getElementById('nav-search-input');
+  if (searchInput) searchInput.value = '';
+}
+
+function clearNavSearch() {
+  const input = document.getElementById('nav-search-input');
+  if (input) input.value = '';
+  const clearBtn = document.getElementById('nav-search-clear');
+  if (clearBtn) clearBtn.classList.remove('show');
+
+  if (!searchPageActive) return;
+  searchPageActive = false;
+
+  // Restore landing page
+  const lpHero  = document.querySelector('.lp-hero');
+  const ntw     = document.querySelector('.ntw-wrap');
+  const explore = document.querySelector('.explore-wrap');
+  const resultsWrap = document.getElementById('lp-results-wrap');
+  const lpGrid      = document.getElementById('lp-cards-grid');
+  if (lpHero)     lpHero.style.display  = '';
+  if (ntw)        ntw.style.display     = '';
+  if (explore)    explore.style.display = '';
+  if (resultsWrap) resultsWrap.style.display = 'none';
+  if (lpGrid)      lpGrid.innerHTML = '';
+  const _mc = document.querySelector('.main-content'); if (_mc) _mc.scrollTop = 0;
+}
+
+</script>
+
+</body>
+</html>
